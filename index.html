@@ -5,8 +5,8 @@
   <meta name="author" content="Rongsheng Wang">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="KwnDO6gcnt9agiOnp3rY5b_Ql2eVrSbh1ypz6wyczYQ" />
-  <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261115-1">
-  <link rel="icon" type="image/png" href="images/my/wrs_icon.png">
+  <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261211-academic2">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="images/icon/mobius.svg">
   <script>
     var _hmt = _hmt || [];
     (function() {
@@ -16,16 +16,27 @@
       s.parentNode.insertBefore(hm, s);
     })();
   </script>
-  <style>
-    body, * {
-      cursor: url('images/icon/cursor.png'), auto;
-    }
-    a, a * {
-      cursor: url('images/icon/cursor-pointer.png'), pointer !important;
-    }
-  </style>
+  <link rel="stylesheet" href="assets/academic-glass.css?v=20261211-49">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('wrs-theme') || 'light'; } catch (_) {}
+  </script>
 </head>
 <body>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <header class="glass-header">
+    <a class="glass-monogram" href="#about" aria-label="Rongsheng Wang — home"><canvas width="96" height="96" aria-hidden="true">RW.</canvas></a>
+    <nav class="glass-nav" aria-label="Main navigation">
+      <span class="glass-nav-indicator" aria-hidden="true"></span>
+      <a href="#about" aria-current="location">About</a>
+      <a href="#research-heading">Research</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects-heading">Projects</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+    </button>
+  </header>
   <!-- <nav class="section-drip-nav" aria-label="Section navigation">
     <a href="#about" aria-label="About"><span>About</span></a>
     <a href="#news" aria-label="News"><span>News</span></a>
@@ -36,214 +47,216 @@
     <a href="#awards" aria-label="Awards"><span>Awards</span></a>
   </nav> -->
 
-  <table id="about" class="page-section" style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-    <tr style="padding:0px">
-      <td style="padding:0px">
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-          <tr style="padding:0px">
-            <td style="padding:2.5%;width:68%;vertical-align:middle">
-              <p style="text-align:center">
-                <name>Rongsheng Wang &nbsp | &nbsp 王荣胜<span id="astronaut-btn" style="cursor: pointer; margin-left: 5px;" title="点击复制简介">🧑‍🚀</span></name>
-              </p>
-			<p>
-			  I am a second-year Ph.D. student at 
-			  <img 
-			    src="https://upload.wikimedia.org/wikipedia/commons/5/50/Emblem_of_CU.png"
-			    alt="CUHK(SZ)"
-			    style="height:1em; vertical-align:middle; margin-right:4px;"
-			  >
-			  <a href="https://www.cuhk.edu.cn/en">The Chinese University of Hong Kong, Shenzhen</a>,
-			  supervised by Prof. 
-			  <a href="https://wabyking.github.io/old.html" target="_blank">Benyou Wang</a>.
-			  My research focuses on exploring trustworthy medical large language models (LLMs) and multimodal large models (MLLMs), as well as exploring multimodal generative for healthcare applications.
-			</p>
-			<p>
-				I like collaborating with
-				<a href="https://github.com/anthropics/claude-code">
-				  <img src="images/icon/claudecode.png" alt="Claude Code icon" style="height:16px; vertical-align:middle;">
-				  <del>Claude Code</del>
-				</a>
-				and
-				<a href="https://github.com/openai/codex">
-				  <img src="images/icon/codex.png" alt="Codex icon" style="height:16px; vertical-align:middle;">
-				  CodeX
-				</a>
-				. They are my good partners! I am a perfectionist. I want to solve the problems in my hands in perfect ways, which is, however, not achievable in many situations.
-			</p>
-			<div style="width: 100%; height: 1px; background: linear-gradient(to right, transparent, #ccc 20%, #ccc 80%, transparent); margin: 10px 0;"></div>
-
-              <p class="contact-links">
-                <span class="contact-line">
-                <a href="mailto:rongshengwang@link.cuhk.edu.cn" id="email-copy" class="email-link" title="Click to copy email">
+  <section id="about" class="profile" aria-labelledby="profile-name">
+  <aside>
+    <div class="portrait-frame">
+      <img src="images/my/wrs-hd.jpeg" alt="Rongsheng Wang">
+      <nav class="portrait-dock" aria-label="Contact and profiles"><a aria-label="Copy email" data-hint="Copy email" href="mailto:rongshengwang@link.cuhk.edu.cn" id="email-copy" class="email-link" title="Click to copy email">
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="5" width="18" height="14" rx="2"></rect>
                     <path d="m3 7 9 6 9-6"></path>
-                  </svg>
-                  Email: <span class="contact-sub">rongshengwang@link.cuhk.edu.cn</span>
-                </a> &nbsp/&nbsp
-                <a href="assets/cv/Rongsheng_Resume.pdf" target="_blank" rel="noopener">
+                  </svg></a>
+<a aria-label="CV" data-hint="CV" href="assets/cv/Rongsheng_Resume.pdf" aria-haspopup="dialog" aria-controls="pdfModal">
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path>
                     <path d="M14 2v6h6"></path>
                     <path d="M8 13h8"></path>
                     <path d="M8 17h5"></path>
-                  </svg>
-                  CV
-                </a> &nbsp/&nbsp
-				<a href="https://x.com/RongshengWang">
+                  </svg></a>
+<a aria-label="X / Twitter" data-hint="X / Twitter" target="_blank" rel="noopener noreferrer" href="https://x.com/RongshengWang">
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M18.9 2.5h3.4l-7.4 8.5 8.7 11.5h-6.8l-5.3-7-6.1 7H2l7.9-9L1.6 2.5h7l4.8 6.4 5.5-6.4Zm-1.2 18h1.9L7.6 4.4h-2l12.1 16.1Z"></path>
-                  </svg>
-                  Twitter
-                </a> &nbsp/&nbsp
-				<a href="https://xhslink.com/m/5WqNAN6o8Pm">
+                  </svg></a>
+<a aria-label="RedNote (10k)" data-hint="RedNote (10k)" target="_blank" rel="noopener noreferrer" href="https://xhslink.com/m/5WqNAN6o8Pm">
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="4" y="4" width="16" height="16" rx="4"></rect>
-                    <path d="M8 9h8"></path>
-                    <path d="M8 13h8"></path>
-                    <path d="M8 17h5"></path>
-                  </svg>
-				  RedNote (10k)
-                </a>
-                </span>
-                <span class="contact-line">
-                <a href="https://scholar.google.com/citations?user=SSaBaioAAAAJ&hl=en">
+                    <path d="M6 6h1.2l1.4-2.1A2 2 0 0 1 10.3 3h3.4a2 2 0 0 1 1.7.9L16.8 6H18a4 4 0 0 1 4 4v6.5a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4Z"/>
+                    <path fill="currentColor" stroke="none" d="M12 17.6c-1.2-1-5-3.4-5-6a2.8 2.8 0 0 1 5-1.7 2.8 2.8 0 0 1 5 1.7c0 2.6-3.8 5-5 6Z"/>
+                  </svg></a>
+<a aria-label="Google Scholar" data-hint="Google Scholar" target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/citations?user=SSaBaioAAAAJ&hl=en">
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"></path>
                     <path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"></path>
-                  </svg>
-                  Google Scholar
-                </a>
-				<img src="https://img.shields.io/endpoint?url=https://w-r-s.github.io/assets/gs_data_shieldsio.json&logo=Google%20Scholar&labelColor=f6f6f6&color=9cf&style=flat&label=citations" width="80"/> &nbsp/&nbsp
-                <a href="https://github.com/wangrongsheng">
+                  </svg></a>
+<a aria-label="GitHub" data-hint="GitHub" target="_blank" rel="noopener noreferrer" href="https://github.com/wangrongsheng">
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.9 10.8.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 .1.5 2.7 3.2 1.9.1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.1 0 0 1-.3 3.2 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.2-1.5 3.2-1.2 3.2-1.2.6 1.5.2 2.8.1 3.1.8.9 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.6 18.3.5 12 .5Z"></path>
-                  </svg>
-                  Github
-                </a>
-				<img src="https://img.shields.io/endpoint?url=https://w-r-s.github.io/assets/stars_data_shieldsio.json&logo=github&logoColor=181717&labelColor=f6f6f6&color=9cf&style=flat&label=stars" width="80">
-                </span>
-			  </p>
-            </td>
-            <td style="padding:2.5%;width:40%;max-width:40%">
-              <img style="width:85%;max-width:85%;border-radius:8px;" alt="profile photo" src="images/my/wrs.jpeg">
-              <!-- <a href="https://hits.seeyoufarm.com"><img src="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fgengyiran.github.io&count_bg=%23E79717E9&title_bg=%23575454&icon=&icon_color=%23222121&title=hits&edge_flat=true"/></a> -->
-              <!-- <a href="https://hits.seeyoufarm.com"><img src="https://hits.seeyoufarm.com/api/count/incr/badge.svg?url=https%3A%2F%2Fgengyiran.github.io&count_bg=%23E79717E9&title_bg=%23575454&icon=&icon_color=%23222121&title=visits&edge_flat=true"/></a> -->
-            </td>
-          </tr>
-        </tbody></table>
+                  </svg></a>
+</nav>
+    </div>
+    <div class="profile-meta"><a href="mailto:rongshengwang@link.cuhk.edu.cn">rongshengwang@link.cuhk.edu.cn</a>
+    <div class="metrics"><img src="https://img.shields.io/endpoint?url=https://w-r-s.github.io/assets/gs_data_shieldsio.json&logo=Google%20Scholar&logoColor=white&labelColor=1550B8&color=0875E1&style=flat&label=citations" height="20" alt="Google Scholar citations"/> <img src="https://img.shields.io/endpoint?url=https://w-r-s.github.io/assets/stars_data_shieldsio.json&logo=github&logoColor=white&labelColor=C84409&color=FF851B&style=flat&label=stars" height="20" alt="GitHub stars"></div>
+    <div class="intro-launch">
+    <button id="intro-play" type="button" aria-haspopup="dialog" aria-controls="intro-story">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="12" fill="currentColor"/>
+        <path fill="var(--page)" d="M9.4 7.9a.65.65 0 0 1 1-.55l6.25 4.1a.65.65 0 0 1 0 1.1l-6.25 4.1a.65.65 0 0 1-1-.55Z"/>
+      </svg>
+      <span lang="en">Meet me</span>
+      <span class="intro-line" aria-hidden="true">
+        <svg viewBox="0 0 64 22" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path vector-effect="non-scaling-stroke" d="M-64 11 h12 q2 0 3-2 t3 0 q1 2 3 2 h3 l2 3 3-12 4 16 3-7 h4 c3 0 3-3.5 6-3.5 s3 3.5 6 3.5 h12 h12 q2 0 3-2 t3 0 q1 2 3 2 h3 l2 3 3-12 4 16 3-7 h4 c3 0 3-3.5 6-3.5 s3 3.5 6 3.5 h12"/>
+        </svg>
+      </span>
+      <time datetime="PT52S">0:52</time>
+    </button>
+    </div>
+    </div>
+  </aside>
+  <div class="biography">
+    <div class="profile-names">
+      <h1 id="profile-name">Rongsheng Wang</h1>
+    <button type="button" id="astronaut-btn" title="点击复制简介" aria-label="王荣胜，点击复制简介">王荣胜 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg></button>
+    </div>
+    <p>
+			  I am a second-year Ph.D. student at
+			  <img
+			    src="https://upload.wikimedia.org/wikipedia/commons/5/50/Emblem_of_CU.png"
+			    alt="CUHK(SZ)"
 
-		<!-- <table style="width:90%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-          <tr>
-            <br>
-              <heading>News</heading>
-            <br>
-            <td style="padding:0px;width:100%;vertical-align:middle">
-              <ul class="news-list" id="newsList">
-                <li class="news-item">
-                  <span class="news-dot"></span>
-                  <div class="news-body">
-                    <span class="news-date">Sep. 2026</span>
-                    <span class="news-text">Two papers accepted by <span class="venue">NeurIPS 2026</span>, congrats to all co-authors! See you in Sydney!</span>
-                  </div>
-                </li>
-                <li class="news-item">
-                  <span class="news-dot"></span>
-                  <div class="news-body">
-                    <span class="news-date">Jan. 2026</span>
-                    <span class="news-text">One paper accepted by <span class="venue">ICLR 2026</span>, congrats to all co-authors! See you in Brazil!</span>
-                  </div>
-                </li>
-                <li class="news-item">
-                  <span class="news-dot"></span>
-                  <div class="news-body">
-                    <span class="news-date">May 2025</span>
-                    <span class="news-text">Two papers accepted by <span class="venue">ACL 2025</span>, congrats to all co-authors!</span>
-                  </div>
-                </li>
-                <li class="news-item">
-                  <span class="news-dot"></span>
-                  <div class="news-body">
-                    <span class="news-date">Apr. 2025</span>
-                    <span class="news-text">Our team won the <span class="venue">gold medal</span> in the AIMO-2 competition, ranking 14th out of 2213!</span>
-                  </div>
-                </li>
-              </ul>
-			  
-			  <table style="width:90%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-              <td style="padding:0px;width:100%;vertical-align:middle">
-                <p>
-                  <li>[Sep. 2026] Two papers accepted by <strong><u>NeurIPS 2026</u></strong>, congrats to all co-authors! See you in Sydney!</li>
-                </p>
-                <p>
-                  <li>[Jan. 2026] One paper accepted by <strong><u>ICLR 2026</u></strong>, congrats to all co-authors! See you in Brazil!</li>
-                </p>
-				<p>
-                  <li>[May 2025] Two papers accepted by <strong><u>ACL 2025</u></strong>, congrats to all co-authors!</li>
-                </p>
-                <p>
-                  <li>[Apr. 2025] Our team won the <strong><u>gold medal</u></strong> in the AIMO-2 competition, ranking 14th out of 2213!</li>
-                </p>
-              </td>
-        	  </tbody></table>
-              <button class="news-toggle" id="newsToggle"></button>
-              <script>
-                (function() {
-                  var list = document.getElementById('newsList');
-                  var btn = document.getElementById('newsToggle');
-                  var items = list.querySelectorAll('.news-item');
-                  var MAX = 5;
-                  if (items.length > MAX) {
-                    var hidden = items.length - MAX;
-                    btn.textContent = 'Show ' + hidden + ' more...';
-                    btn.classList.add('visible');
-                    btn.addEventListener('click', function() {
-                      var expanded = list.classList.toggle('expanded');
-                      btn.textContent = expanded ? 'Show less' : 'Show ' + hidden + ' more...';
-                    });
-                  }
-                })();
-              </script>
-            </td>
-          </tr>
-        </tbody></table> -->
-		  
-			<table id="news" class="page-section" style="width:96%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-	          <tr>
-	              <heading>News</heading>
-	            <br>
-	            <td style="padding:0px;width:100%;vertical-align:middle">
-              <P class="news-first-entry">
-                <li class="news-entry"><span class="news-date-badge">Sep. 2026</span> Two papers accepted by <span class="news-highlight">NeurIPS 2026</span>, congrats to all co-authors! See you in Sydney!
-                </li>
-              </P>
-			  <P>
-                <li class="news-entry"><span class="news-date-badge">Sep. 2026</span> Joined <span class="news-highlight">Baichuan Inc.</span> as a research intern, focusing on post-training for next-generation models.
-                </li>
-              </P>
-			  <P>
-                <li class="news-entry"><span class="news-date-badge">Jan. 2026</span> One paper accepted by <span class="news-highlight">ICLR 2026</span>, congrats to all co-authors! See you in Brazil!
-                </li>
-              </P>
-			  <P>
-                <li class="news-entry"><span class="news-date-badge">May 2025</span> Two papers accepted by <span class="news-highlight">ACL 2025</span>, congrats to all co-authors!
-                </li>
-              </P>
-              <P>
-                <li class="news-entry"><span class="news-date-badge">Apr. 2025</span> Our team won the <span class="news-highlight">gold medal</span> in the AIMO-2 competition, ranking 14th out of 2213!
-                </li>
-              </P>
-            </td>
-          </tr>
-        </tbody></table>
-        
-		<table id="publications" class="publications-table page-section" style="width:100%;border:0px;border-spacing:0 10px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-          <heading>Publications</heading>
-    <br>
-   <p>† Equal contribution. * Corresponding author. The leading papers are <span style="background-color: #FFFEE0;">highlighted</span>.</p>
-   <p>If you would like to view my other publications, you are welcome to access them on my <a href="https://scholar.google.com/citations?user=SSaBaioAAAAJ&hl=en">Google Scholar</a>.</p>
-          
-          <!-- Research Interests Tag Filter -->
+			  >
+			  <a href="https://www.cuhk.edu.cn/en">The Chinese University of Hong Kong, Shenzhen</a>.
+			  I work in the <a href="https://freedomintelligence.github.io/" target="_blank" rel="noopener noreferrer">FreedomAI</a> lab under the supervision of Prof.
+			  <a href="https://wabyking.github.io/old.html" target="_blank">Benyou Wang</a>.
+			  </p><p>My research focuses on exploring trustworthy medical large language models (LLMs) and multimodal large models (MLLMs), as well as exploring multimodal generative for healthcare applications.
+			</p>
+			<p>
+				I like collaborating with
+				<a href="https://github.com/anthropics/claude-code">
+				  <img src="images/icon/claudecode.png" alt="Claude Code icon">
+				  <del>Claude Code</del>
+				</a>
+				and
+				<a href="https://github.com/openai/codex">
+				  <img src="images/icon/codex.png" alt="Codex icon">
+				  CodeX</a>. (I’ve recently started using <a href="https://gemini.google.com/"><img src="images/icon/gemini.svg" alt=""> Gemini</a>, and it seems to have gotten pretty good!) They are my good partners! I am a perfectionist. I want to solve the problems in my hands in perfect ways, which is, however, not achievable in many situations.
+			</p>
+  </div>
+</section>
+  <dialog id="intro-story" lang="zh-CN" aria-label="认识王荣胜">
+    <div class="intro-sky" aria-hidden="true"><canvas id="intro-flock"></canvas></div>
+    <header>
+      <div class="intro-track" aria-hidden="true"></div>
+      <div class="intro-lang" role="group" aria-label="介绍语言 / Language">
+        <button type="button" data-lang="zh-CN" lang="zh-CN" aria-label="中文" aria-pressed="true">中</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" data-action="close" autofocus><b>跳过</b> <span aria-hidden="true">×</span></button>
+    </header>
+    <div class="intro-scenes" aria-live="polite" aria-atomic="true">
+      <section class="work-scene" data-backdrop="dawn" data-seconds="8">
+        <img src="images/my/wrs-hd.jpeg" alt="" width="88" height="88">
+        <h2 data-en="Rongsheng Wang">王荣胜</h2>
+        <ul class="intro-work">
+          <li>
+            <h3 data-en="Doctoral studies">博士研究</h3>
+            <p data-en="Rongsheng is a second-year Ph.D. student at CUHK-Shenzhen working on trustworthy medical AI and AI agent systems.">香港中文大学（深圳）二年级博士研究生，探索推进可信的医疗 AI 和 Agent 系统。</p>
+          </li>
+          <li>
+            <h3 data-en="Lab and advisor">实验室与导师</h3>
+            <p><span data-en="He is a member of ">隶属 </span><a class="intro-project" href="https://freedomintelligence.github.io/" target="_blank" rel="noopener noreferrer" data-en="FreedomAI Lab">FreedomAI 实验室</a><span data-en=", advised by Prof. ">，师从</span><a class="intro-project" href="https://wabyking.github.io/old.html" target="_blank" rel="noopener noreferrer" data-en="Benyou Wang">王本友</a><span data-en=".">教授。</span></p>
+          </li>
+          <li>
+            <h3 data-en="Research internship">研究实习</h3>
+            <p><span data-en="He is currently a post-training intern at ">现于</span><a class="intro-project" href="https://www.baichuan-ai.com/" target="_blank" rel="noopener noreferrer" data-en="Baichuan">百川智能</a><span data-en=" in Zhongguancun, Beijing.">（北京中关村）担任后训练实习生。</span></p>
+          </li>
+        </ul>
+      </section>
+      <section class="work-scene" data-backdrop="hospital" data-seconds="20" hidden>
+        <h2 data-en="What I’m working on">我在做什么</h2>
+        <ul class="intro-work">
+          <li>
+            <h3 data-en="Medical LLMs for Real-World Clinical Practice">迈向真实临床的医疗大模型</h3>
+            <p data-en="This research explores how medical AI agents can plan autonomously, adapt decisions as clinical conditions change, and coordinate multiple tools to handle complex, long-horizon, high-stakes tasks in real clinical settings.">面向真实临床环境中的复杂、长程与高风险任务，探索具备自主规划、动态决策与多工具协同能力的医疗 Agent 系统。</p>
+          </li>
+          <li>
+            <h3>Hospital World</h3>
+            <p data-en="Hospital World uses multi-agent simulation in a hospital-scale digital twin to study how departments coordinate and how a single clinical decision shapes the rest of a patient’s care.">构建医院级数字孪生环境，依托多智能体仿真刻画跨科室协同，剖析单点诊疗决策对全局患者路径的级联效应。</p>
+          </li>
+          <li>
+            <h3 data-en="Rare Diseases">罕见病</h3>
+            <p data-en="When early signs of a rare disease resemble those of common conditions, which clues in high-dimensional clinical data could help physicians distinguish them sooner?">当罕见病的早期表型隐匿于常见病谱系之中，如何从高维临床信号中萃取判别性线索，将早期诊断窗口前移？</p>
+          </li>
+          <li>
+            <h3 data-en="RedNote">小红书</h3>
+            <p data-en="Rongsheng follows the latest developments and shares worthwhile research on RedNote to bring more attention to interesting work.">关注前沿进展，发掘和分享有价值的研究，让更多有趣的工作被看见、被关注。</p>
+          </li>
+        </ul>
+      </section>
+      <section class="work-scene" data-backdrop="life" data-seconds="10" hidden>
+        <h2 data-en="Recent research">近期研究进展</h2>
+        <ul class="intro-work">
+          <li>
+            <h3 data-en="Publications">论文录用</h3>
+            <p data-en="NeurIPS 2026 accepted two papers, including MedIGen, which aims to improve the reliability and semantic fidelity of generated medical illustrations.">两篇论文获 NeurIPS 2026 接收，其中 MedIGen 着力提升医学插图生成的可靠性与语义保真度。</p>
+          </li>
+          <li>
+            <h3><a class="intro-project" href="https://freedomintelligence.github.io/BodyVista/" target="_blank" rel="noopener noreferrer">BodyVista ↗</a></h3>
+            <p data-en="An open-source, interactive anatomy viewer for examining structures from multiple angles, creating cross sections and taking quantitative measurements.">开源的交互式人体解剖可视化工具，支持多视角观测、剖切与结构量化测量。</p>
+          </li>
+          <li>
+            <h3 data-en="Building high-value medical datasets">高价值医疗数据构建</h3>
+            <p data-en="This research explores how advances in AI can improve healthcare, with a focus on building and curating high-value medical datasets.">致力于探索前沿智能赋能医疗的演进路径，核心聚焦高价值医疗数据的构建与沉淀。</p>
+          </li>
+        </ul>
+      </section>
+      <section class="work-scene" data-backdrop="galaxies" data-seconds="7" hidden>
+        <h2 data-en="Exchange and Collaboration">交流合作</h2>
+        <ul class="intro-work">
+          <li>
+            <h3 data-en="What makes a good collaborator?">期待怎样的伙伴</h3>
+            <p data-en="Rongsheng values collaborators who take initiative and think deeply, question assumptions, and revise their views when the evidence calls for it.">期待与有自驱力、善于深入思考的人合作，能主动提出问题、追问背后的原因，也愿意根据证据修正判断。</p>
+          </li>
+          <li>
+            <h3 data-en="What could we explore together?">一起探索什么</h3>
+            <p data-en="A puzzling clinical observation or an unexpected experimental result can lead to a fascinating question. The aim is to test the answers in real-world settings.">从临床中难以解释的现象、实验中出乎意料的结果出发，一起探索真实而有趣的问题，让研究成果经得起实践检验。</p>
+          </li>
+        </ul>
+      </section>
+      <section class="work-scene" data-backdrop="horizon" data-seconds="7" hidden>
+        <h2 lang="en">Keep Exploring.</h2>
+        <ul class="intro-work">
+          <li>
+            <h3 data-en="Research internships">研究实习</h3>
+            <p data-en="Rongsheng is open to research internships in medical language models, clinical AI agents, and multimodal learning. If your team works in these areas, he’d love to hear about your projects.">对医疗大模型、临床智能体和多模态学习方向的研究实习机会持开放态度。如果你的团队也在探索这些方向，欢迎来信聊聊正在做的项目。</p>
+          </li>
+          <li>
+            <h3 data-en="Let’s talk">交流邀请</h3>
+            <p data-en="Have a paper you’d like to discuss, a clinical puzzle, or an early research idea? Send a few lines by email to set up a chat.">有想讨论的论文、临床中遇到的难题，或是刚萌芽的研究想法？欢迎在邮件里简单介绍一下，约个时间聊聊。</p>
+          </li>
+        </ul>
+        <a class="intro-contact" href="mailto:rongshengwang@link.cuhk.edu.cn"><span data-en="Send an email">邮件联系</span> <span aria-hidden="true">↗</span></a>
+      </section>
+    </div>
+    <div class="intro-bottom">
+      <div class="intro-algorithm"><span lang="en">Powered by</span> <a target="_blank" rel="noopener noreferrer"></a></div>
+    <div class="intro-controls">
+      <button type="button" data-action="prev" aria-label="Previous slide">←</button>
+      <button type="button" data-action="pause">Pause</button>
+      <button type="button" data-action="next" aria-label="Next slide">→</button>
+    </div>
+    </div>
+  </dialog>
+  <main id="academic-content">
+<section id="news" class="reading-section">
+  <h2>News</h2>
+  <ul class="updates"><li class="news-entry"><span class="news-date-badge">Sep. 2026</span><span>Two papers accepted by <span class="news-highlight">NeurIPS 2026</span>, congrats to all co-authors! See you in <span class="news-label"><img src="images/icon/news-au.svg" alt="Australia" width="18" height="14"> Sydney</span>!</span></li>
+<li class="news-entry"><span class="news-date-badge">Sep. 2026</span><span>Joined <span class="news-highlight"><span class="news-label"><img src="images/experience/baichuan-color.png" alt="" width="16" height="16"> Baichuan Inc.</span></span> as a research intern, focusing on post-training for next-generation models.</span></li>
+<li class="news-entry"><span class="news-date-badge">Jan. 2026</span><span>One paper accepted by <span class="news-highlight">ICLR 2026</span>, congrats to all co-authors! See you in <span class="news-label"><img src="images/icon/news-br.svg" alt="" width="18" height="14"> Brazil</span>!</span></li>
+<li class="news-entry"><span class="news-date-badge">May 2025</span><span>Two papers accepted by <span class="news-highlight">ACL 2025</span>, congrats to all co-authors!</span></li>
+<li class="news-entry"><span class="news-date-badge">Apr. 2025</span><span>Our team won the <span class="news-highlight">gold medal</span> in the <span class="news-label"><img src="images/icon/news-kaggle.svg" alt="Kaggle" width="16" height="16"> AIMO-2</span> competition, ranking 14th out of 2213!</span></li>
+</ul>
+</section>
+<section class="reading-section" id="research-heading">
+  <div class="section-line"><h2>Publications</h2><a href="https://scholar.google.com/citations?user=SSaBaioAAAAJ&amp;hl=en"><svg width="16" height="16" style="vertical-align:-3px;margin-right:4px" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"></path>
+                    <path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"></path>
+                  </svg>Google Scholar ↗</a></div>
+  <ul class="paper-key" aria-label="Publication symbols">
+    <li><svg viewBox="0 0 24 24" role="img" aria-label="†"><path pathLength="1" d="M12 3v18M5.5 9h13"/></svg>Equal contribution</li>
+    <li><svg viewBox="0 0 24 24" role="img" aria-label="*"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg>Corresponding author</li>
+    <li><svg viewBox="0 0 24 24" role="img" aria-label="◆"><path d="M12 3 21 12 12 21 3 12Z" fill="currentColor" stroke="none"/></svg>Lead paper</li>
+  </ul>
+<!-- Research Interests Tag Filter -->
           <style>
             .tag-filter {
               display: flex;
@@ -256,22 +269,22 @@
               padding: 5px 14px;
               border-radius: 20px;
               border: 1px solid rgba(17, 17, 17, 0.18);
-              background: rgba(251, 165, 36, 0.06);
-              color: #6e3519;
+              background: rgba(var(--accent-rgb), 0.06);
+              color: var(--accent-hover);
               font-size: 13px;
               cursor: pointer;
               transition: all 0.2s;
             }
             .tag-btn:hover {
               border-color: rgba(17, 17, 17, 0.36);
-              background: rgba(251, 165, 36, 0.1);
-              color: #6e3519;
+              background: rgba(var(--accent-rgb), 0.1);
+              color: var(--accent-hover);
             }
             .tag-btn.active {
-              background: #ad7020;
+              background: var(--accent);
               color: #fff;
               border-color: rgba(17, 17, 17, 0.62);
-              box-shadow: 0 2px 8px rgba(173, 112, 32, 0.22);
+              box-shadow: 0 2px 8px rgba(var(--accent-rgb), 0.22);
             }
             .tag-count {
               display: inline-block;
@@ -292,8 +305,8 @@
               color: #fff;
             }
             .tag-btn:not(.active) .tag-count {
-              background: rgba(251, 165, 36, 0.14);
-              color: #6e3519;
+              background: rgba(var(--accent-rgb), 0.14);
+              color: var(--accent-hover);
             }
             .publications-table tr[data-tags] > td {
               border-top: 1px solid rgba(0, 0, 0, 0.14);
@@ -363,8 +376,8 @@
               border-radius: 0 8px 8px 0;
               padding-left: 4px !important;
             }
-            .publications-table tr[data-tags][style*="lightyellow"] > td {
-              background: lightyellow;
+            .publications-table tr[data-tags].publication-featured > td {
+              background: var(--highlight);
             }
 
             /* 自定义复制提示框样式 */
@@ -435,6 +448,8 @@
                   ? 'Show fewer publications'
                   : 'Show ' + (matchingRows.length - maxVisible) + ' more publication' + (matchingRows.length - maxVisible === 1 ? '' : 's');
                 toggle.setAttribute('aria-expanded', String(expanded));
+                filter.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.tag === activeTag)));
+                document.dispatchEvent(new Event('papers-changed'));
               }
 
               filter.addEventListener('click', function(e) {
@@ -505,22 +520,25 @@
             
           </script>
 
-	          <tr style="background-color: lightyellow;" data-tags="multimodal-gen,medical">
-	            <td style="padding:20px;width:30%;vertical-align:middle">
-	              <div class="publication-badges">
-	                <span class="venue-badge accepted">NeurIPS 2026 (Poster)</span>
-	                <a href="https://github.com/FreedomIntelligence/MedIGen" target="_blank" rel="noopener" aria-label="View GitHub repository">
-	                  <img alt="GitHub Repo stars" src="https://img.shields.io/github/stars/FreedomIntelligence/MedIGen?style=flat&color=ffffff&labelColor=f2f2f2&label=Stars&logo=github&logoColor=181717">
-	                </a>
-	              </div>
-	              <div class="publication-wide-figure">
-	                <img src="images/paper/medigen.png" alt="MedIGen generate-reflect-refine framework and IlluGenBench evaluation pipeline">
-	              </div>
-	            </td>
+	          <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="resource-code" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.9 10.8.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 .1.5 2.7 3.2 1.9.1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.1 0 0 1-.3 3.2 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.2-1.5 3.2-1.2 3.2-1.2.6 1.5.2 2.8.1 3.1.8.9 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.6 18.3.5 12 .5Z"></path>
+                  </symbol>
+  <symbol id="resource-paper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5z M14 3v6h5 M9 13h6M9 17h4"/></symbol>
+  <symbol id="resource-poster" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H3z M12 17v4M8 21h8 M7 8h10M7 12h4m3 0h3"/></symbol>
+  <symbol id="resource-dataset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a8 3 0 1 0 16 0a8 3 0 1 0-16 0 M4 6v12a8 3 0 0 0 16 0V6 M4 12a8 3 0 0 0 16 0"/></symbol>
+  <symbol id="resource-benchmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16v-5m6 5V4m6 12V8"/></symbol>
+  <symbol id="resource-homepage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></symbol>
+  <symbol id="resource-human-evaluation" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 3 1M14 18l2.5 2.5L22 15"/></symbol>
+  <symbol id="resource-model" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10"/></symbol>
+</svg>
+          <table id="publications" class="publications-table"><tbody>
+<tr class="publication-featured" data-tags="multimodal-gen,medical">
+	            <td class="paper-media"><button type="button" class="zoom-figure" aria-label="Enlarge medigen figure"><img src="images/paper/medigen.png" alt="medigen figure"><span aria-hidden="true">⤢</span></button><span class="paper-stars pending-stars" data-repo="FreedomIntelligence/MedIGen" title="GitHub star count unavailable"><img alt="GitHub Stars unavailable" height="20" src="https://img.shields.io/badge/Stars-%E2%80%94-ffffff?style=flat&amp;labelColor=f2f2f2&amp;logo=github&amp;logoColor=181717"></span></td>
 	            <td style="padding:20px;width:70%;vertical-align:middle">
-	              <papertitle>MedIGen: Towards Reliable Medical Illustration Generation via Interleaved Introspective Reasoning</papertitle>
+	              <a class="paper-title" href="https://openreview.net/forum?id=RyrXhwjZ2I" target="_blank" rel="noopener"><papertitle>MedIGen: Towards Reliable Medical Illustration Generation via Interleaved Introspective Reasoning</papertitle></a> <span class="venue-badge accepted">NeurIPS 2026 (Poster)</span>
 	              <br>
-	              <a:focus><strong>Rongsheng Wang</strong></a:focus>,
+	              <strong class="profile-author"><img src="images/my/wrs-hd.jpeg" width="15" height="15" alt="">Rongsheng Wang</strong>,
 	              <a:focus>Hongru Zhou</a:focus>,
 	              <a:focus>Ruizhe Zhou</a:focus>,
 	              <a:focus>Haoming Chen*</a:focus>,
@@ -531,15 +549,15 @@
 	              <a:focus>Ziyi Zeng</a:focus>,
 	              <a:focus>Benyou Wang*</a:focus>
 	              <br>
-              <a href="https://github.com/FreedomIntelligence/MedIGen" target="_blank" rel="noopener">Code</a>
+              <a href="https://github.com/FreedomIntelligence/MedIGen" target="_blank" rel="noopener" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-code"/></svg>Code</a>
 	              /
-	              <a href="https://openreview.net/forum?id=RyrXhwjZ2I" target="_blank" rel="noopener">Paper</a>
+	              <a href="https://openreview.net/forum?id=RyrXhwjZ2I" target="_blank" rel="noopener" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
 	              /
-              <a href="assets/poster/MedIGen_NIPS_Poster.pdf" target="_blank" rel="noopener">Poster</a>
+              <a href="assets/poster/MedIGen_NIPS_Poster.pdf" target="_blank" rel="noopener" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-poster"/></svg>Poster</a>
 	              /
-              <a href="https://huggingface.co/datasets/FreedomIntelligence/Med-Illustration-Data" target="_blank" rel="noopener">Dataset</a>
+              <a href="https://huggingface.co/datasets/FreedomIntelligence/Med-Illustration-Data" target="_blank" rel="noopener" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-dataset"/></svg>Dataset</a>
 	              /
-              <a href="https://huggingface.co/datasets/FreedomIntelligence/IlluGenBench" target="_blank" rel="noopener">Benchmark</a>
+              <a href="https://huggingface.co/datasets/FreedomIntelligence/IlluGenBench" target="_blank" rel="noopener" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-benchmark"/></svg>Benchmark</a>
 	              <br>
 	              <p></p>
 	              <p>Medical illustrations support education, clinical communication, and scientific publishing, and MedIGen makes their generation more reliable through interleaved generate-reflect-refine reasoning.</p>
@@ -547,42 +565,16 @@
 	          </tr>
 
 	          <tr data-tags="medical">
-	            <td style="padding:20px;width:30%;vertical-align:middle">
-	              <div class="publication-badges">
-	                <span class="venue-badge">Preprint</span>
-	                <a href="https://github.com/geteff1/RareLens" target="_blank" rel="noopener" aria-label="View GitHub repository">
-	                  <img alt="GitHub Repo stars" src="https://img.shields.io/github/stars/geteff1/RareLens?style=flat&color=ffffff&labelColor=f2f2f2&label=Stars&logo=github&logoColor=181717">
-	                </a>
-	              </div>
-	              <div class="one">
-	                <div class="two" id="rarelens_image">
-	                  <br>
-	                  <img src="images/paper/rarelens.png" width="190" alt="RareLens clinical workflow">
-	                </div>
-	                <br>
-	                <img src="images/paper/rarelens.png" width="190" alt="RareLens clinical workflow">
-	              </div>
-	              <script type="text/javascript">
-	                function rarelens_start() {
-	                  document.getElementById('rarelens_image').style.opacity = "1";
-	                }
-	                function rarelens_stop() {
-	                  document.getElementById('rarelens_image').style.opacity = "0";
-	                }
-	                rarelens_stop()
-	              </script>
-	            </td>
+	            <td class="paper-media"><button type="button" class="zoom-figure" aria-label="Enlarge rarelens figure"><img src="images/paper/rarelens.png" alt="rarelens figure"><span aria-hidden="true">⤢</span></button><a class="paper-stars" href="https://github.com/geteff1/RareLens" target="_blank" rel="noopener" aria-label="RareLens GitHub stars"><img alt="GitHub Stars" height="20" src="https://img.shields.io/github/stars/geteff1/RareLens?style=flat&amp;color=ffffff&amp;labelColor=f2f2f2&amp;label=Stars&amp;logo=github&amp;logoColor=181717"></a></td>
 	            <td style="padding:20px;width:70%;vertical-align:middle">
-					<a href="https://arxiv.org/pdf/2607.23290">
-	              		<papertitle>RareLens: Towards End-to-End Rare Disease Care via Aligning Divergent Large Language Model Reasoning</papertitle>
-					</a>
+					<a class="paper-title" href="https://arxiv.org/abs/2607.23290"><papertitle>RareLens: Towards End-to-End Rare Disease Care via Aligning Divergent Large Language Model Reasoning</papertitle></a> <span class="venue-badge">Preprint</span>
 	              <br>
 	              <a:focus>Xi Chen</a:focus>,
 	              <a:focus>Hongru Zhou</a:focus>,
 	              <a:focus>Shiyu Feng</a:focus>,
 	              <a:focus>Hanyu Zhou</a:focus>,
 	              <a:focus>Huahui Yi</a:focus>,
-	              <a:focus><strong>Rongsheng Wang</strong></a:focus>,
+	              <strong class="profile-author"><img src="images/my/wrs-hd.jpeg" width="15" height="15" alt="">Rongsheng Wang</strong>,
 	              <a:focus>Tiancheng He</a:focus>,
 	              <a:focus>Kun Wang</a:focus>,
 	              <a:focus>Pingping Liu</a:focus>,
@@ -605,13 +597,13 @@
 	              <a:focus>Jian Li*</a:focus>,
 	              <a:focus>Kang Li*</a:focus>
 	              <br>
-	              <a href="http://rarelens.org/">Homepage</a>
+	              <a href="http://rarelens.org/" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-homepage"/></svg>Homepage</a>
 	              /
-	              <a href="https://eval.rarelens.org/">Human Evaluation</a>
+	              <a href="https://eval.rarelens.org/" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-human-evaluation"/></svg>Human Evaluation</a>
 	              /
-	              <a href="https://github.com/geteff1/RareLens">Code</a>
+	              <a href="https://github.com/geteff1/RareLens" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-code"/></svg>Code</a>
 				  /
-              	  <a href="https://arxiv.org/abs/2607.23290">Paper</a>
+              <a href="https://arxiv.org/abs/2607.23290" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
 	              <br>
 	              <p></p>
 	              <p>
@@ -620,37 +612,12 @@
 	          </tr>
 
 	          <tr data-tags="benchmark">
-            <td style="padding:20px;width:30%;vertical-align:middle">
-              <div class="publication-badges">
-                <span class="venue-badge">Preprint</span>
-                <a href="https://github.com/FreedomIntelligence/gamecraft-bench" target="_blank" rel="noopener" aria-label="View GitHub repository">
-                  <img alt="GitHub Repo stars" src="https://img.shields.io/github/stars/FreedomIntelligence/gamecraft-bench?style=flat&color=ffffff&labelColor=f2f2f2&label=Stars&logo=github&logoColor=181717">
-                </a>
-              </div>
-              <div class="one">
-                <div class="two" id='gamecraft_image'>
-                  <br>
-                  <img src='images/paper/gamecraft-bench.png' width="190"></div>
-                  <br>
-                  <img src='images/paper/gamecraft-bench.png' width="190">
-                </div>
-              <script type="text/javascript">
-                function gamecraft_start() {
-                  document.getElementById('gamecraft_image').style.opacity = "1";
-                }
-                function gamecraft_stop() {
-                  document.getElementById('gamecraft_image').style.opacity = "0";
-                }
-                gamecraft_stop()
-              </script>
-            </td>
+            <td class="paper-media"><button type="button" class="zoom-figure" aria-label="Enlarge gamecraft-bench figure"><img src="images/paper/gamecraft-bench.png" alt="gamecraft-bench figure"><span aria-hidden="true">⤢</span></button><a class="paper-stars" href="https://github.com/FreedomIntelligence/gamecraft-bench" target="_blank" rel="noopener" aria-label="gamecraft-bench GitHub stars"><img alt="GitHub Stars" height="20" src="https://img.shields.io/github/stars/FreedomIntelligence/gamecraft-bench?style=flat&amp;color=ffffff&amp;labelColor=f2f2f2&amp;label=Stars&amp;logo=github&amp;logoColor=181717"></a></td>
             <td style="padding:20px;width:70%;vertical-align:middle">
-              <a href="https://arxiv.org/abs/2606.17861">
-                <papertitle>GameCraft-Bench: Can Agents Build Playable Games End-to-End in a Real Game Engine?</papertitle>
-              </a>
+              <a class="paper-title" href="https://arxiv.org/abs/2606.17861"><papertitle>GameCraft-Bench: Can Agents Build Playable Games End-to-End in a Real Game Engine?</papertitle></a> <span class="venue-badge">Preprint</span>
               <br>
               <a:focus>Tongxu Luo†</a:focus>,
-              <a:focus><strong>Rongsheng Wang†</strong></a:focus>,
+              <strong class="profile-author"><img src="images/my/wrs-hd.jpeg" width="15" height="15" alt="">Rongsheng Wang†</strong>,
               <a:focus>Jiaxi Bi†</a:focus>,
               <a:focus>Chenming Xu†</a:focus>,
               <a:focus>Zhengyang Tang†</a:focus>,
@@ -675,49 +642,26 @@
               <a:focus>Ziniu Li</a:focus>,
               <a:focus>Benyou Wang*</a:focus>
               <br>
-              <a href="https://tongxuluo.github.io/gamecraft-bench-website/">Homepage</a>&nbsp;/&nbsp;<a href="https://github.com/FreedomIntelligence/gamecraft-bench">Code</a>&nbsp;/&nbsp;<a href="https://arxiv.org/abs/2606.17861">Paper</a>
+              <a href="https://tongxuluo.github.io/gamecraft-bench-website/" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-homepage"/></svg>Homepage</a> / <a href="https://github.com/FreedomIntelligence/gamecraft-bench" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-code"/></svg>Code</a> / <a href="https://arxiv.org/abs/2606.17861" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
               <br>
               <p></p>
               <p>
-              GameCraft-Bench evaluates whether agents can build playable games end-to-end in a real game engine.
-              <blockquote style="margin:10px 0 0; padding:9px 13px; background:#fff8e1; border-left:4px solid #f4b400; color:#555; font-size:0.95em;">
-                This work was featured by <a href="https://mp.weixin.qq.com/s/Y2OQ0o_3jx0yMrcJtw7oeQ" target="_blank" rel="noopener noreferrer">AI科技评论</a>!
-                The benchmark has also been adopted in subsequent research and evaluation efforts from <a href="https://arxiv.org/abs/2609.01481" target="_blank" rel="noopener noreferrer">Shanghai AI Lab</a>, <a href="https://arxiv.org/pdf/2610.08621" target="_blank" rel="noopener noreferrer">HKU MMLab</a>, <a href="https://arxiv.org/pdf/2609.39045" target="_blank" rel="noopener noreferrer">UCSD</a>, and <a href="https://www.seeles.ai/benchmarks/gamecraft-bench-seele02" target="_blank" rel="noopener noreferrer">SEELE02</a>.
-              </blockquote>
+              GameCraft-Bench evaluates whether agents can build playable games end-to-end in a real game engine.</p>
+              <dl class="paper-notes">
+                <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h16v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9h2m1 10V5m4 4h7m-7 4h7m-7 4h4"/></svg>Featured by</dt>
+                <dd><a href="https://mp.weixin.qq.com/s/Y2OQ0o_3jx0yMrcJtw7oeQ" target="_blank" rel="noopener noreferrer">AI科技评论</a></dd>
+                <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h6v6H4zM14 15h6v6h-6zM7 9v6a3 3 0 0 0 3 3h4M14 6h6m-3-3 3 3-3 3"/></svg>Adopted by</dt>
+                <dd><a href="https://arxiv.org/abs/2609.01481" target="_blank" rel="noopener noreferrer">Shanghai AI Lab</a> <a href="https://arxiv.org/pdf/2610.08621" target="_blank" rel="noopener noreferrer">HKU MMLab</a> <a href="https://arxiv.org/pdf/2609.39045" target="_blank" rel="noopener noreferrer">UCSD</a> <a href="https://www.seeles.ai/benchmarks/gamecraft-bench-seele02" target="_blank" rel="noopener noreferrer">SEELE02</a></dd>
+              </dl>
               </td>
           </tr>
 
-		<tr style="background-color: lightyellow;" data-tags="world-model">
-            <td style="padding:20px;width:30%;vertical-align:middle">
-              <div class="publication-badges">
-                <span class="venue-badge accepted">ICLR 2026 (Poster)</span>
-                <a href="https://github.com/FreedomIntelligence/MicroVerse" target="_blank" rel="noopener" aria-label="View GitHub repository">
-                  <img alt="GitHub Repo stars" src="https://img.shields.io/github/stars/FreedomIntelligence/MicroVerse?style=flat&color=ffffff&labelColor=f2f2f2&label=Stars&logo=github&logoColor=181717">
-                </a>
-              </div>
-              <div class="one">
-                <div class="two" id='malle_image'>
-                  <br>
-                  <img src='images/paper/microverse.png' width="160"></div>
-                  <br>
-                  <img src='images/paper/microverse.png' width="160">
-                </div>
-              <script type="text/javascript">
-                function malle_start() {
-                  document.getElementById('malle_image').style.opacity = "1";
-                }
-                function malle_stop() {
-                  document.getElementById('malle_image').style.opacity = "0";
-                }
-                malle_stop()
-              </script>
-            </td>
+		<tr class="publication-featured" data-tags="world-model">
+            <td class="paper-media"><button type="button" class="zoom-figure" aria-label="Enlarge microverse figure"><img src="images/paper/microverse.png" alt="microverse figure"><span aria-hidden="true">⤢</span></button><a class="paper-stars" href="https://github.com/FreedomIntelligence/MicroVerse" target="_blank" rel="noopener" aria-label="MicroVerse GitHub stars"><img alt="GitHub Stars" height="20" src="https://img.shields.io/github/stars/FreedomIntelligence/MicroVerse?style=flat&amp;color=ffffff&amp;labelColor=f2f2f2&amp;label=Stars&amp;logo=github&amp;logoColor=181717"></a></td>
             <td style="padding:20px;width:70%;vertical-align:middle">
-              <a href="https://arxiv.org/abs/2603.00585">
-                <papertitle>MicroVerse: A Preliminary Exploration Toward a Micro-World Simulation</papertitle>
-              </a>
+              <a class="paper-title" href="https://arxiv.org/abs/2603.00585"><papertitle>MicroVerse: A Preliminary Exploration Toward a Micro-World Simulation</papertitle></a> <span class="venue-badge accepted">ICLR 2026 (Poster)</span>
               <br>
-              <a:focus><strong>Rongsheng Wang†</strong></a:focus>, 
+              <strong class="profile-author"><img src="images/my/wrs-hd.jpeg" width="15" height="15" alt="">Rongsheng Wang†</strong>,
               <a:focus>Minghao Wu†</a:focus>,
               <a:focus>Hongru Zhou</a:focus>,
               <a:focus>Zhihan Yu</a:focus>,
@@ -725,11 +669,11 @@
 			  <a:focus>Junying Chen</a:focus>,
               <a:focus>Benyou Wang*</a:focus>
               <br>
-              <a href="https://github.com/FreedomIntelligence/MicroVerse">Code</a>
+              <a href="https://github.com/FreedomIntelligence/MicroVerse" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-code"/></svg>Code</a>
               /
-              <a href="https://arxiv.org/abs/2603.00585">Paper</a>
+              <a href="https://arxiv.org/abs/2603.00585" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
               /
-              <a href="assets/poster/MicroVerse_Poster.pdf" target="_blank" rel="noopener">Poster</a> 
+              <a href="assets/poster/MicroVerse_Poster.pdf" target="_blank" rel="noopener" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-poster"/></svg>Poster</a>
               <!-- /
               <a href="https://huggingface.co/datasets/FreedomIntelligence/">Dataset</a>
 			  /
@@ -737,57 +681,33 @@
               <br>
               <p></p>
               <p>
-              MicroVerse is a world model designed to faithfully simulate biological processes at the microscale.
-              <blockquote style="margin:10px 0 0; padding:9px 13px; background:#fff8e1; border-left:4px solid #f4b400; color:#555; font-size:0.95em;">
-                This work was featured by <a href="https://mp.weixin.qq.com/s/smb-4ejWzdowQMSa4WLXBw" target="_blank" rel="noopener noreferrer">机器之心</a>!
-              </blockquote>
+              MicroVerse is a world model designed to faithfully simulate biological processes at the microscale.</p>
+              <dl class="paper-notes">
+                <dt><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5h16v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9h2m1 10V5m4 4h7m-7 4h7m-7 4h4"/></svg>Featured by</dt>
+                <dd><a href="https://mp.weixin.qq.com/s/smb-4ejWzdowQMSa4WLXBw" target="_blank" rel="noopener noreferrer">机器之心</a></dd>
+              </dl>
               </td>
           </tr>
                     
-	          <tr style="background-color: lightyellow;" data-tags="multimodal-gen,medical">
-            <td style="padding:20px;width:30%;vertical-align:middle">
-              <div class="publication-badges">
-                <span class="venue-badge">Preprint</span>
-                <a href="https://github.com/FreedomIntelligence/MedGen" target="_blank" rel="noopener" aria-label="View GitHub repository">
-                  <img alt="GitHub Repo stars" src="https://img.shields.io/github/stars/FreedomIntelligence/MedGen?style=flat&color=ffffff&labelColor=f2f2f2&label=Stars&logo=github&logoColor=181717">
-                </a>
-              </div>
-              <div class="one">
-                <div class="two" id='malle_image'>
-                  <br>
-                  <img src='images/paper/medgen.png' width="160"></div>
-                  <br>
-                  <img src='images/paper/medgen.png' width="160">
-                </div>
-              <script type="text/javascript">
-                function malle_start() {
-                  document.getElementById('malle_image').style.opacity = "1";
-                }
-                function malle_stop() {
-                  document.getElementById('malle_image').style.opacity = "0";
-                }
-                malle_stop()
-              </script>
-            </td>
+	          <tr class="publication-featured" data-tags="multimodal-gen,medical">
+            <td class="paper-media"><button type="button" class="zoom-figure" aria-label="Enlarge medgen figure"><img src="images/paper/medgen.png" alt="medgen figure"><span aria-hidden="true">⤢</span></button><a class="paper-stars" href="https://github.com/FreedomIntelligence/MedGen" target="_blank" rel="noopener" aria-label="MedGen GitHub stars"><img alt="GitHub Stars" height="20" src="https://img.shields.io/github/stars/FreedomIntelligence/MedGen?style=flat&amp;color=ffffff&amp;labelColor=f2f2f2&amp;label=Stars&amp;logo=github&amp;logoColor=181717"></a></td>
             <td style="padding:20px;width:70%;vertical-align:middle">
-              <a href="https://arxiv.org/abs/2507.05675">
-                <papertitle>MedGen: Unlocking Medical Video Generation by Scaling Granularly-annotated Medical Videos</papertitle>
-              </a>
+              <a class="paper-title" href="https://arxiv.org/abs/2507.05675"><papertitle>MedGen: Unlocking Medical Video Generation by Scaling Granularly-annotated Medical Videos</papertitle></a> <span class="venue-badge">Preprint</span>
               <br>
-              <a:focus><strong>Rongsheng Wang†</strong></a:focus>, 
+              <strong class="profile-author"><img src="images/my/wrs-hd.jpeg" width="15" height="15" alt="">Rongsheng Wang†</strong>,
               <a:focus>Junying Chen†</a:focus>,
               <a:focus>Ke Ji</a:focus>,
               <a:focus>Zhenyang Cai</a:focus>,
               <a:focus>Shunian Chen</a:focus>,
               <a:focus>Benyou Wang*</a:focus>
               <br>
-              <a href="https://github.com/FreedomIntelligence/MedGen">Code</a>
+              <a href="https://github.com/FreedomIntelligence/MedGen" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-code"/></svg>Code</a>
               /
-              <a href="https://arxiv.org/abs/2507.05675">Paper</a>
+              <a href="https://arxiv.org/abs/2507.05675" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
               /
-              <a href="https://huggingface.co/datasets/FreedomIntelligence/MedVideoCap-55K">Dataset</a>
+              <a href="https://huggingface.co/datasets/FreedomIntelligence/MedVideoCap-55K" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-dataset"/></svg>Dataset</a>
 			  /
-              <a href="https://huggingface.co/FreedomIntelligence/MedGen-14B">Model</a>
+              <a href="https://huggingface.co/FreedomIntelligence/MedGen-14B" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-model"/></svg>Model</a>
               <br>
               <p></p>
               <p>
@@ -796,38 +716,13 @@
           </tr>
 
 	          <tr data-tags="mllm,medical">
-            <td style="padding:20px;width:30%;vertical-align:middle">
-              <div class="publication-badges">
-                <span class="venue-badge accepted">ACL 2025 (Main)</span>
-                <a href="https://github.com/FreedomIntelligence/Med-MAT" target="_blank" rel="noopener" aria-label="View GitHub repository">
-                  <img alt="GitHub Repo stars" src="https://img.shields.io/github/stars/FreedomIntelligence/Med-MAT?style=flat&color=ffffff&labelColor=f2f2f2&label=Stars&logo=github&logoColor=181717">
-                </a>
-              </div>
-              <div class="one">
-                <div class="two" id='malle_image'>
-                  <br>
-                  <img src='images/paper/med-mat.png' width="190"></div>
-                  <br>
-                  <img src='images/paper/med-mat.png' width="190">
-                </div>
-              <script type="text/javascript">
-                function malle_start() {
-                  document.getElementById('malle_image').style.opacity = "1";
-                }
-                function malle_stop() {
-                  document.getElementById('malle_image').style.opacity = "0";
-                }
-                malle_stop()
-              </script>
-            </td>
+            <td class="paper-media"><button type="button" class="zoom-figure" aria-label="Enlarge med-mat figure"><img src="images/paper/med-mat.png" alt="med-mat figure"><span aria-hidden="true">⤢</span></button><a class="paper-stars" href="https://github.com/FreedomIntelligence/Med-MAT" target="_blank" rel="noopener" aria-label="Med-MAT GitHub stars"><img alt="GitHub Stars" height="20" src="https://img.shields.io/github/stars/FreedomIntelligence/Med-MAT?style=flat&amp;color=ffffff&amp;labelColor=f2f2f2&amp;label=Stars&amp;logo=github&amp;logoColor=181717"></a></td>
             <td style="padding:20px;width:70%;vertical-align:middle">
-              <a href="https://aclanthology.org/2025.acl-long.639.pdf">
-                <papertitle>Exploring Compositional Generalization of Multimodal LLMs for Medical Imaging</papertitle>
-              </a>
+              <a class="paper-title" href="https://aclanthology.org/2025.acl-long.639.pdf"><papertitle>Exploring Compositional Generalization of Multimodal LLMs for Medical Imaging</papertitle></a> <span class="venue-badge accepted">ACL 2025 (Main)</span>
               <br>
               <a:focus>Zhenyang Cai†</a:focus>,
               <a:focus>Junying Chen†</a:focus>,
-              <a:focus><strong>Rongsheng Wang†</strong></a:focus>, 
+              <strong class="profile-author"><img src="images/my/wrs-hd.jpeg" width="15" height="15" alt="">Rongsheng Wang†</strong>,
               <a:focus>Weilong Wang</a:focus>,
               <a:focus>Yonglin Deng</a:focus>,
               <a:focus>Dingjie Song</a:focus>,
@@ -835,11 +730,11 @@
               <a:focus>Zixu Zhang</a:focus>,
               <a:focus>Benyou Wang*</a:focus>
               <br>
-              <a href="https://github.com/FreedomIntelligence/Med-MAT">Code</a>
+              <a href="https://github.com/FreedomIntelligence/Med-MAT" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-code"/></svg>Code</a>
               /
-              <a href="https://aclanthology.org/2025.acl-long.639.pdf">Paper</a>
+              <a href="https://aclanthology.org/2025.acl-long.639.pdf" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
               /
-              <a href="https://huggingface.co/datasets/FreedomIntelligence/Med-MAT">Dataset</a>
+              <a href="https://huggingface.co/datasets/FreedomIntelligence/Med-MAT" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-dataset"/></svg>Dataset</a>
               <br>
               <p></p>
               <p>
@@ -916,6 +811,7 @@
 
 	              var titleContainer = title.closest('a') || title;
 	              var firstBreak = titleContainer.nextElementSibling;
+                  if (firstBreak?.classList.contains('venue-badge')) firstBreak = firstBreak.nextElementSibling;
 	              if (!firstBreak || firstBreak.tagName !== 'BR') return;
 
 	              var lastBreak = firstBreak.nextElementSibling;
@@ -977,6 +873,7 @@
 	            }
 
 	            updateAuthorToggles();
+                document.addEventListener("papers-changed", updateAuthorToggles);
 	            var resizeFrame;
 	            window.addEventListener('resize', function() {
 	              cancelAnimationFrame(resizeFrame);
@@ -985,14 +882,15 @@
 	          })();
 	        </script>
 
-        <section id="experience" class="page-section experience-section" aria-labelledby="experience-title">
+        </section>
+<section id="experience" class="page-section experience-section" aria-labelledby="experience-title">
           <h2 id="experience-title">Experience</h2>
           <ol class="experience-list">
             <li class="experience-item">
               <img class="experience-logo" src="images/experience/baichuan-color.png" alt="Baichuan Intelligence" width="88" height="72">
               <div class="experience-details">
                 <div class="experience-header">
-                  <h3>Baichuan Intelligence (<a href="https://www.baichuan-ai.com/">百川智能</a>)</h3>
+                  <h3>Baichuan Intelligence (<a data-site-preview href="https://www.baichuan-ai.com/" target="_blank" rel="noopener noreferrer">百川智能</a>)</h3>
                   <span class="experience-date"><time datetime="2026-09">2026.09</time> - <span class="experience-current">Present</span></span>
                 </div>
                 <p class="experience-role">Post-training Research Intern</p>
@@ -1000,10 +898,10 @@
               </div>
             </li>
             <li class="experience-item">
-              <img class="experience-logo" src="images/experience/cuhk-sz.jpg" alt="CUHK-Shenzhen" width="88" height="72">
+              <img class="experience-logo" src="images/experience/cuhk-sz.png" alt="CUHK-Shenzhen" width="88" height="72">
               <div class="experience-details">
                 <div class="experience-header">
-                  <h3>The Chinese University of Hong Kong, Shenzhen <span class="experience-abbreviation">(CUHK-SZ)</span></h3>
+                  <h3><a data-site-preview href="https://freedomintelligence.github.io/" target="_blank" rel="noopener noreferrer" style="font:inherit">FreedomAI Lab</a></h3>
                   <span class="experience-date"><time datetime="2024-09">2024.09</time> - <time datetime="2025-08">2025.08</time></span>
                 </div>
                 <p class="experience-role">Research Assistant</p>
@@ -1034,236 +932,58 @@
           </tr> -->
         </section>
 
-        <table id="projects" class="page-section" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-            <tr>
-              <br>
-              <heading>Projects</heading>
-              <br>
-              <p>🚀 Build in Open. Grow Together.</p>
-              <td style="padding:0px;width:100%;vertical-align:middle">
-                <div id="tagcloud-container">
-                    <p style="text-align:center; color:#999; padding-top: 180px;">Loading projects...</p>
-                </div>
-              </td>
-            </tr>
-        </tbody></table>
-
-        <div class="screenshot-project-modal" id="screenshotProjectModal" aria-hidden="true">
-          <div class="screenshot-project-dialog" role="dialog" aria-modal="true" aria-labelledby="screenshotProjectTitle">
-            <button class="screenshot-project-close" type="button" aria-label="Close">&times;</button>
-            <img id="screenshotProjectImage" src="" alt="">
-            <h3 id="screenshotProjectTitle"></h3>
-            <p id="screenshotProjectDescription"></p>
-            <a id="screenshotProjectLink" href="#" target="_blank" rel="noopener">Visit Project</a>
-          </div>
-        </div>
-
-        <script>
-            (function() {
-                const container = document.getElementById('tagcloud-container');
-                // Custom project list
-                const myProjects = [
-                    { name: "BodyVista", html_url: "https://github.com/FreedomIntelligence/BodyVista", stargazers_count: 0 },
-                    { name: "MedGen", html_url: "https://github.com/FreedomIntelligence/MedGen", stargazers_count: 30 },
-                    { name: "awesome-LLM-resources", html_url: "https://github.com/WangRongsheng/awesome-LLM-resources", stargazers_count: 8200 },
-                    { name: "Med-MAT", html_url: "https://github.com/FreedomIntelligence/Med-MAT", stargazers_count: 40 },
-                    { name: "CareGPT", html_url: "https://github.com/WangRongsheng/CareGPT", stargazers_count: 1000 },
-                    { name: "XrayGLM", html_url: "https://github.com/WangRongsheng/XrayGLM", stargazers_count: 1100 },
-                    { name: "ChatPaper", html_url: "https://github.com/kaixindelele/ChatPaper", stargazers_count: 19500 },
-                    { name: "ChatGenTitle", html_url: "https://github.com/WangRongsheng/ChatGenTitle", stargazers_count: 840 },
-                    { name: "Awesome-AI4Med", html_url: "https://github.com/FreedomIntelligence/Awesome-AI4Med", stargazers_count: 2780 },
-                    { name: "TinyDeepSeek", html_url: "https://github.com/FreedomIntelligence/TinyDeepSeek", stargazers_count: 30 },
-                    { name: "MiniGPT-4", html_url: "https://github.com/Vision-CAIR/MiniGPT-4", stargazers_count: 25800 },
-					          { name: "OpenClaw-Medical-Skills", html_url: "https://github.com/FreedomIntelligence/OpenClaw-Medical-Skills", stargazers_count: 2400 }
-                ];
-
-                function initTagCloud(projects) {
-                    container.innerHTML = '';
-                    const tags = [];
-                    // Base radius for calculations (height-based to keep it fitting)
-                    const r = Math.min(container.offsetWidth, container.offsetHeight) / 2 * 0.8;
-                    // X-stretch factor for ellipsoid shape
-                    const stretchX = 1.5;
-                    
-                    projects.forEach(p => {
-                        const el = document.createElement('a');
-                        el.href = p.html_url;
-                        el.target = '_blank';
-                        el.className = 'tagcloud-item';
-                        // Show name and stars
-                        el.innerHTML = `${p.name} <span style="font-size:0.8em; opacity:0.8">🌟${p.stargazers_count}</span>`;
-                        el.style.color = '#444';
-                        
-                        container.appendChild(el);
-                        tags.push({ el: el, x: 0, y: 0, z: 0 });
-                    });
-
-                    let angleX = 0.001;
-                    let angleY = 0.001;
-                    let isHovering = false;
-                    const cx = container.offsetWidth / 2;
-                    const cy = container.offsetHeight / 2;
-
-                    // Initial positions - Golden Spiral distribution on sphere
-                    const len = tags.length;
-                    for(let i=0; i<len; i++) {
-                        const phi = Math.acos(-1 + (2 * i + 1) / len);
-                        const theta = Math.sqrt(len * Math.PI) * phi;
-                        tags[i].x = r * Math.cos(theta) * Math.sin(phi);
-                        tags[i].y = r * Math.sin(theta) * Math.sin(phi);
-                        tags[i].z = r * Math.cos(phi);
-                    }
-
-                    let animationId = null;
-                    let isVisible = true;
-
-                    function rotate() {
-                        animationId = null;
-                        if (!isVisible) return;
-                        if (!isHovering) {
-                            const cosX = Math.cos(angleX);
-                            const sinX = Math.sin(angleX);
-                            const cosY = Math.cos(angleY);
-                            const sinY = Math.sin(angleY);
-
-                            tags.forEach(tag => {
-                                // Rotate around X-axis
-                                let y = tag.y * cosX - tag.z * sinX;
-                                let z = tag.z * cosX + tag.y * sinX;
-                                tag.y = y;
-                                tag.z = z;
-
-                                // Rotate around Y-axis
-                                let x = tag.x * cosY - tag.z * sinY;
-                                z = tag.z * cosY + tag.x * sinY;
-                                tag.x = x;
-                                tag.z = z;
-                            });
-                        }
-
-                        tags.forEach(tag => {
-                            const perspective = 2 * r;
-                            const scale = perspective / (perspective - tag.z);
-                            const alpha = (tag.z + r) / (2 * r);
-                            
-                            // Apply stretchX here to create ellipsoid shape visually
-                            tag.el.style.left = (cx + tag.x * stretchX) - tag.el.offsetWidth / 2 + 'px';
-                            tag.el.style.top = (cy + tag.y) - tag.el.offsetHeight / 2 + 'px';
-                            tag.el.style.transform = `scale(${scale})`;
-                            tag.el.style.opacity = Math.max(0.2, alpha);
-                            tag.el.style.zIndex = Math.round(scale * 100);
-                        });
-                        animationId = requestAnimationFrame(rotate);
-                    }
-
-                    function setVisible(visible) {
-                        isVisible = visible;
-                        if (visible && animationId === null) {
-                            animationId = requestAnimationFrame(rotate);
-                        }
-                    }
-                    
-                    container.addEventListener('mouseenter', () => {
-                        isHovering = true;
-                    });
-                    
-                    container.addEventListener('mouseleave', () => {
-                        isHovering = false;
-                    });
-
-                    angleX = 0.002;
-                    angleY = 0.002;
-                    if ('IntersectionObserver' in window) {
-                        const observer = new IntersectionObserver(entries => {
-                            setVisible(entries[0].isIntersecting);
-                        }, { rootMargin: '120px' });
-                        observer.observe(container);
-                    }
-                    setVisible(true);
-                }
-
-                function loadProjects() {
-                    if (!window.fetch) {
-                        initTagCloud(myProjects);
-                        return;
-                    }
-
-                    fetch('assets/project_stars.json', { cache: 'no-store' })
-                        .then(response => {
-                            if (!response.ok) throw new Error('Project stars data unavailable');
-                            return response.json();
-                        })
-                        .then(data => {
-                            if (!data.projects || !Array.isArray(data.projects)) throw new Error('Invalid project stars data');
-                            initTagCloud(data.projects);
-                        })
-                        .catch(() => {
-                            initTagCloud(myProjects);
-                        });
-                }
-
-                loadProjects();
-            })();
-        </script>
-
-        <script>
-            (function() {
-                const section = document.getElementById('screenshotProjects');
-                const track = section ? section.querySelector('.screenshot-projects-track') : null;
-                const modal = document.getElementById('screenshotProjectModal');
-                const modalImage = document.getElementById('screenshotProjectImage');
-                const modalTitle = document.getElementById('screenshotProjectTitle');
-                const modalDescription = document.getElementById('screenshotProjectDescription');
-                const modalLink = document.getElementById('screenshotProjectLink');
-                const closeBtn = modal ? modal.querySelector('.screenshot-project-close') : null;
-
-                if (!section || !track || !modal || !modalImage || !modalTitle || !modalDescription || !modalLink || !closeBtn) return;
-
-                const cards = Array.from(track.querySelectorAll('.screenshot-project-card'));
-                if (cards.length > 3) {
-                    section.classList.add('is-scrollable');
-                }
-
-                function openModal(card) {
-                    const image = card.querySelector('img');
-                    modalImage.src = image ? image.src : '';
-                    modalImage.alt = image ? image.alt : '';
-                    modalTitle.textContent = card.dataset.title || '';
-                    modalDescription.textContent = card.dataset.description || '';
-                    modalLink.href = card.dataset.url || '#';
-                    modal.classList.add('active');
-                    modal.setAttribute('aria-hidden', 'false');
-                    document.body.style.overflow = 'hidden';
-                    closeBtn.focus();
-                }
-
-                function closeModal() {
-                    modal.classList.remove('active');
-                    modal.setAttribute('aria-hidden', 'true');
-                    document.body.style.overflow = '';
-                }
-
-                cards.forEach(card => {
-                    card.addEventListener('click', () => openModal(card));
-                });
-                closeBtn.addEventListener('click', closeModal);
-                modal.addEventListener('click', event => {
-                    if (event.target === modal) closeModal();
-                });
-                document.addEventListener('keydown', event => {
-                    if (event.key === 'Escape' && modal.classList.contains('active')) closeModal();
-                });
-            })();
-        </script>
-
-        <table id="service" class="page-section" style="width:90%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-          <tr>
-            <br>
-            <blockquote style="margin-left:0; text-align:left; color:#777; font-size:0.9em;">I am ranked <a href="https://gitstar-ranking.com/WangRongsheng" target="_blank" rel="noopener">#1,621</a> globally on GitHub by total stars.</blockquote>
-            <heading>Service and Teaching</heading>
-            <br><br>
-          <td style="padding:0px;width:100%;vertical-align:middle">
-            <!-- <p>
+        <section id="projects" class="reading-section">
+<h2 id="projects-heading">Projects</h2>
+<p class="project-motto">🚀 Build in Open. Grow Together.</p>
+<ul id="project-list">
+<li data-pinned><a href="https://github.com/FreedomIntelligence/OpenClaw-Medical-Skills" target="_blank" rel="noopener"><span>OpenClaw-Medical-Skills</span><small>FreedomIntelligence</small><span class="stars">☆ 3,137</span><span class="external" aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/FreedomIntelligence/TinyDeepSeek" target="_blank" rel="noopener"><span>TinyDeepSeek</span><small>FreedomIntelligence</small><span class="stars">☆ 34</span><span class="external" aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/kaixindelele/ChatPaper" target="_blank" rel="noopener"><span>ChatPaper</span><small>kaixindelele</small><span class="stars">☆ 20,053</span><span class="external" aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/WangRongsheng/awesome-LLM-resources" target="_blank" rel="noopener"><span>awesome-LLM-resources</span><small>WangRongsheng</small><span class="stars">☆ 9,201</span><span class="external" aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/FreedomIntelligence/Awesome-AI4Med" target="_blank" rel="noopener"><span>Awesome-AI4Med</span><small>FreedomIntelligence</small><span class="stars">☆ 2,923</span><span class="external" aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/WangRongsheng/XrayGLM" target="_blank" rel="noopener"><span>XrayGLM</span><small>WangRongsheng</small><span class="stars">☆ 1,084</span><span class="external" aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/WangRongsheng/CareGPT" target="_blank" rel="noopener"><span>CareGPT</span><small>WangRongsheng</small><span class="stars">☆ 995</span><span class="external" aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/WangRongsheng/ChatGenTitle" target="_blank" rel="noopener"><span>ChatGenTitle</span><small>WangRongsheng</small><span class="stars">☆ 829</span><span class="external" aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/FreedomIntelligence/gamecraft-bench" target="_blank" rel="noopener"><span>GameCraft-Bench</span><small>FreedomIntelligence</small><span class="stars">☆ 218</span><span class="external" aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/FreedomIntelligence/BodyVista" target="_blank" rel="noopener"><span>BodyVista</span><small>FreedomIntelligence</small><span class="stars">☆ 208</span><span class="external" aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/FreedomIntelligence/Med-MAT" target="_blank" rel="noopener"><span>Med-MAT</span><small>FreedomIntelligence</small><span class="stars">☆ 40</span><span class="external" aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/FreedomIntelligence/MedGen" target="_blank" rel="noopener"><span>MedGen</span><small>FreedomIntelligence</small><span class="stars">☆ 36</span><span class="external" aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/Vision-CAIR/MiniGPT-4" target="_blank" rel="noopener"><span>MiniGPT-4</span><small>Vision-CAIR</small><span class="stars">☆ 25,536</span><span class="external" aria-hidden="true">↗</span></a></li>
+<li><a href="https://github.com/FreedomIntelligence/MicroVerse" target="_blank" rel="noopener"><span>MicroVerse</span><small>FreedomIntelligence</small><span class="stars">☆ 12</span><span class="external" aria-hidden="true">↗</span></a></li>
+</ul>
+<button type="button" id="more-projects" aria-expanded="false" aria-controls="project-list" hidden>Show all projects</button>
+</section>
+<dialog id="figure-view" aria-label="Publication figure">
+<button type="button" aria-label="Close figure">×</button>
+<img alt="">
+</dialog>
+<blockquote style="margin-left:0; text-align:left; color:#777; font-size:0.9em;">I am ranked <a href="https://gitstar-ranking.com/WangRongsheng" target="_blank" rel="noopener">#1,621</a> globally on GitHub by total stars.</blockquote>
+<section id="service" class="page-section" aria-labelledby="service-title">
+  <h2 id="service-title">Service and Teaching</h2>
+  <dl class="service-list">
+    <div class="service-row">
+      <dt>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15M5 8l4 1m-4 3 4 1"/></svg>
+        Journal Reviewer
+      </dt>
+      <dd>
+        <a href="https://www.embs.org/jbhi/">JBHI</a>
+        <a href="https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=42">TMI</a>
+      </dd>
+    </div>
+    <div class="service-row">
+      <dt>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="M6 13a6 5 0 0 1 12 0M3 13h18v3H3zM6 16l1 6h10l1-6M19 13V8l2-2"/></svg>
+        Conference Reviewer
+      </dt>
+      <dd>
+        <a href="nips2026.pdf" target="_blank" rel="noopener">NeurIPS <time datetime="2026">2026</time></a>
+        <a href="https://iclr.cc/">ICLR <time datetime="2027">2027</time></a>
+        <span>ACL Rolling Review</span>
+      </dd>
+    </div>
+  </dl>
+  <!-- <p>
               <li>Reviewer: The IEEE / CVF Computer Vision and Pattern Recognition Conference (CVPR 2023)</li>
             </p>
             <p>
@@ -1276,13 +996,7 @@
             <p>
               <li>Volunteer: Conference on Web and Internet Economics (WINE 2020)</li>
             </p> -->
-            <p>
-              <li>Journal Reviewer: <a href="https://www.embs.org/jbhi/">JBHI</a>、<a href="https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=42">TMI</a></li>
-              <li>Conference Reviewer: <a href="nips2026.pdf" target="_blank" rel="noopener">NeurIPS 2026</a>、<a href="https://iclr.cc/">ICLR 2027</a>、ACL Rolling Review</li>
-            </p>
-          </td>
-        </tr>
-        </tbody></table>
+</section>
 
         <!-- <table style="width:90%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
           <tr>
@@ -1339,45 +1053,32 @@
           </tr>
         </tbody></table> -->
 
-        <table id="awards" class="page-section" style="width:90%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
-              <tr>
-                <br>
-                <heading>Awards and Honors</heading>
-                <br>
-                <br>
-              <td style="padding:0px;width:100%;vertical-align:middle">
-                <!-- <p>
-                  <li><span style="background-color: lightyellow;">2024: May Fourth Medal, Highest Honor for Peking University (<strong>北京大学最高荣誉 五·四奖章</strong>)🎖️ </span></li>
+        <section id="awards" class="page-section" aria-labelledby="awards-title">
+  <h2 id="awards-title">Awards and Honors</h2>
+  <!-- <p>
+                  <li><span style="background-color: var(--highlight);">2024: May Fourth Medal, Highest Honor for Peking University (<strong>北京大学最高荣誉 五·四奖章</strong>)🎖️ </span></li>
                 </p>
                 <p>
-                  <li><span style="background-color: lightyellow;">2023: May Fourth Scholarship (<strong>Highest-level Scholarship</strong> for Peking University)</span></li>
+                  <li><span style="background-color: var(--highlight);">2023: May Fourth Scholarship (<strong>Highest-level Scholarship</strong> for Peking University)</span></li>
                 </p>
                 <p>
                   <li>2023: Peking University School of EECS Outstanding Research Presentation Award</li>
                 </p> -->
-                <p>
-                  <li>2025: Gold Medal of Kaggle AI Mathematical Olympiad - Progress Prize 2, AIMO-2 (<a href="https://www.kaggle.com/competitions/ai-mathematical-olympiad-progress-prize-2/overview">Link</a>, Rank 14/2212 globally)</li>
-                </p>
-				<p>
-                  <li>2023: Silver Medal of Kaggle RSNA Screening Mammography Cancer Detection (<a href="https://www.kaggle.com/competitions/rsna-breast-cancer-detection">Link</a>, Rank 56/1687 globally)</li>
-                </p>
-                <p>
-                  <li>2021: Baidu PaddlePaddle Developers Experts, PPDE (<a href="https://www.paddlepaddle.org.cn/ppdemd?n=/ppdemd/%E7%8E%8B%E8%8D%A3%E8%83%9C">Link</a>)</li>
-                </p>
-              </td>
-            </tr>
-        </tbody></table>
+  <ul tabindex="0" aria-labelledby="awards-title">
+    <li><time datetime="2025">2025</time><span><span class="award-icon" aria-hidden="true">🥇</span>Gold Medal of Kaggle AI Mathematical Olympiad - Progress Prize 2, AIMO-2 (<a href="https://www.kaggle.com/competitions/ai-mathematical-olympiad-progress-prize-2/overview">Link</a>, Rank 14/2212 globally)</span></li>
+    <li><time datetime="2023">2023</time><span><span class="award-icon" aria-hidden="true">🥈</span>Silver Medal of Kaggle RSNA Screening Mammography Cancer Detection (<a href="https://www.kaggle.com/competitions/rsna-breast-cancer-detection">Link</a>, Rank 56/1687 globally)</span></li>
+    <li><time datetime="2021">2021</time><span><span class="award-icon" aria-hidden="true"><img src="images/icon/paddlepaddle.png" width="18" height="18" alt=""></span>Baidu PaddlePaddle Developers Experts, PPDE (<a href="https://www.paddlepaddle.org.cn/ppdemd?n=/ppdemd/%E7%8E%8B%E8%8D%A3%E8%83%9C">Link</a>)</span></li>
+  </ul>
+</section>
 
         <div id="clustrmaps-container"></div>
-      </td>
-    </tr>
-  </table>
+  </main>
 
   <section class="mountain-footer" aria-label="Footer landscape">
     <div class="mountain-stage">
       <picture id="random-mountain-picture">
         <source type="image/webp" srcset="images/experience/background-960.webp 960w, images/experience/background-1440.webp 1440w, images/experience/background-1920.webp 1920w" sizes="100vw">
-        <img class="mountain-img" src="images/experience/background.jpeg" alt="Snowy mountain landscape" loading="lazy" decoding="async" fetchpriority="low"
+        <img class="mountain-img" src="images/experience/background.jpeg" alt="" loading="lazy" decoding="async" fetchpriority="low"
              onerror="this.style.display='none'; this.closest('picture').nextElementSibling.style.display='block';">
       </picture>
       <div class="mountain-fallback" style="display:none;"></div>
@@ -1417,7 +1118,6 @@
 
   <div id="toast" class="toast-message">✅复制完成</div>
 
-  <!-- <div id="cursor-glow" aria-hidden="true"></div> -->
 
   <!-- PDF Modal Overlay -->
   <style>
@@ -1485,6 +1185,12 @@
       background:rgba(0,0,0,0.1);
       color:#222;
     }
+    #pdfModal .pdf-topbar {background:var(--surface);color:var(--ink);gap:12px}
+    #pdfModal .pdf-topbar span {flex:1}
+    #pdfModal .pdf-topbar a {font-size:13px;color:var(--link);white-space:nowrap}
+    #cvPages {height:calc(100% - 41px);overflow:auto;overscroll-behavior:contain;background:#ddd}
+    #cvPages img {display:block;width:100%;height:auto;background:white}
+    #cvPages img + img {margin-top:8px}
     #pdfModal iframe {
       width:100%;
       height:calc(100% - 40px);
@@ -1499,13 +1205,15 @@
     }
   </style>
 
-  <div id="pdfModal">
+  <div id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
     <div class="pdf-container">
       <div class="pdf-topbar">
         <span id="pdfModalTitle"></span>
-        <button class="pdf-close-btn" id="pdfModalClose" title="Close">&times;</button>
+        <a id="cvDownload" href="assets/cv/Rongsheng_Resume.pdf" download hidden>Download PDF</a>
+        <button class="pdf-close-btn" id="pdfModalClose" aria-label="Close preview" title="Close">&times;</button>
       </div>
-      <iframe id="pdfModalFrame" src=""></iframe>
+      <div id="cvPages" hidden tabindex="0" aria-label="CV pages"></div>
+      <iframe id="pdfModalFrame" title="PDF preview"></iframe>
     </div>
   </div>
 
@@ -1517,22 +1225,46 @@
       var title = document.getElementById('pdfModalTitle');
       var closeBtn = document.getElementById('pdfModalClose');
 
-      function openPdf(url) {
+      var pages = document.getElementById('cvPages');
+      var download = document.getElementById('cvDownload');
+      var closeTimer, opener;
+      function openPdf(url, link) {
+        clearTimeout(closeTimer);
+        opener = link;
         // Show filename in topbar
         var name = decodeURIComponent(url.split('/').pop());
         title.textContent = name;
-        frame.src = url;
+        var isCV = link.href === download.href;
+        pages.hidden = download.hidden = !isCV;
+        frame.hidden = isCV;
+        if (isCV) {
+          title.textContent = 'Rongsheng Wang · CV';
+          if (!pages.childElementCount) {
+            for (var i = 1; i <= 2; i++) {
+              var page = new Image();
+              page.alt = 'Rongsheng Wang CV, page ' + i + ' of 2';
+              page.src = 'assets/cv/resume-page-' + i + '.png';
+              pages.appendChild(page);
+            }
+          }
+          pages.scrollTop = 0;
+        } else {
+          frame.src = url;
+        }
         modal.style.display = 'flex';
         // Trigger reflow then animate in
         modal.offsetHeight;
         modal.classList.add('active');
+        closeBtn.focus({preventScroll:true});
         document.body.style.overflow = 'hidden';
       }
       function closePdf() {
+        if (!modal.classList.contains('active')) return;
         modal.classList.remove('active');
-        setTimeout(function() {
+        if (opener) opener.focus({preventScroll:true});
+        closeTimer = setTimeout(function() {
           modal.style.display = 'none';
-          frame.src = '';
+          frame.removeAttribute('src');
         }, 250);
         document.body.style.overflow = '';
       }
@@ -1547,12 +1279,12 @@
       // Intercept local PDF links
       document.addEventListener('click', function(e) {
         var link = e.target.closest('a[href$=".pdf"]');
-        if (!link) return;
+        if (!link || link.hasAttribute('download')) return;
         var href = link.getAttribute('href');
         // Only intercept local PDF links (assets/, pdf/), skip external URLs
         if (href && !href.startsWith('http')) {
           e.preventDefault();
-          openPdf(href);
+          openPdf(href, link);
         }
       });
     })();
@@ -1601,10 +1333,38 @@
           fallback: 'images/experience/background.jpeg',
           webp: 'images/experience/background-960.webp 960w, images/experience/background-1440.webp 1440w, images/experience/background-1920.webp 1920w'
         },
-        { fallback: 'images/experience/background-mountain.png' }
+        { fallback: 'images/experience/background-mountain.png' },
+        { fallback: 'images/experience/footer-fjord.webp', focus: '32%' },
+        { fallback: 'images/experience/footer-dunes.webp', focus: '63%' },
+        { fallback: 'images/experience/footer-coast.webp', focus: '17%' },
+        { fallback: 'images/experience/footer-rings.webp', focus: '84%' },
+        { fallback: 'images/experience/footer-forest.webp', focus: '30%' },
+        { fallback: 'images/experience/footer-volcano.webp', focus: '86%' },
+        { fallback: 'images/experience/footer-bamboo.webp', focus: '18%' },
+        { fallback: 'images/experience/footer-whale.webp', focus: '22%' }
       ];
-      var selected = landscapes[Math.floor(Math.random() * landscapes.length)];
 
+      // Draw without replacement, including across visits in the same browser.
+      const key = 'footer-landscapes-seen-v1';
+      let seen = [];
+      try {
+        const saved = JSON.parse(localStorage.getItem(key));
+        if (Array.isArray(saved)) seen = saved;
+      } catch (_) { /* Storage may be unavailable or contain invalid JSON. */ }
+
+      let choices = landscapes.filter(item => !seen.includes(item.fallback));
+      if (!choices.length) {
+        const last = seen[seen.length - 1];
+        choices = landscapes.filter(item => item.fallback !== last || landscapes.length === 1);
+        seen = [];
+      }
+      const selected = choices[Math.floor(Math.random() * choices.length)];
+      seen.push(selected.fallback);
+      try {
+        localStorage.setItem(key, JSON.stringify(seen));
+      } catch (_) { /* Keep the selected image even when storage is blocked. */ }
+
+      image.style.objectPosition = (selected.focus || '50%') + ' center';
       image.src = selected.fallback;
       if (selected.webp) {
         source.type = 'image/webp';
@@ -1655,88 +1415,7 @@
       scheduleIdle(deferClustrmaps);
     })();
   </script>
-  <script>
-    /* Cursor glow and pooled ripples are currently disabled.
-    // Cursor glow and pooled ripples
-    (function() {
-      var glow = document.getElementById('cursor-glow');
-      if (!glow) return;
-      var noFancy = window.matchMedia &&
-        (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-         window.matchMedia('(hover: none)').matches);
-      if (noFancy) return;
-
-      var tgtX = 0, tgtY = 0, curX = 0, curY = 0;
-      var running = false, primed = false;
-      var EASE = 0.16;
-
-      function frame() {
-        curX += (tgtX - curX) * EASE;
-        curY += (tgtY - curY) * EASE;
-        glow.style.transform = 'translate3d(' + curX + 'px,' + curY + 'px,0)';
-        if (Math.abs(tgtX - curX) > 0.4 || Math.abs(tgtY - curY) > 0.4) {
-          requestAnimationFrame(frame);
-        } else {
-          glow.style.transform = 'translate3d(' + tgtX + 'px,' + tgtY + 'px,0)';
-          running = false;
-        }
-      }
-
-      function kick() {
-        if (!running) {
-          running = true;
-          requestAnimationFrame(frame);
-        }
-      }
-
-      var POOL = 8, pool = [], pi = 0;
-      for (var i = 0; i < POOL; i++) {
-        var el = document.createElement('div');
-        el.className = 'cursor-ripple';
-        document.body.appendChild(el);
-        pool.push(el);
-      }
-
-      function ripple(x, y) {
-        var el = pool[pi];
-        pi = (pi + 1) % POOL;
-        el.style.setProperty('--x', x + 'px');
-        el.style.setProperty('--y', y + 'px');
-        el.classList.remove('go');
-        void el.offsetWidth;
-        el.classList.add('go');
-      }
-
-      var lastRX = -9999, lastRY = -9999, lastRT = 0;
-      document.addEventListener('mousemove', function(e) {
-        tgtX = e.clientX;
-        tgtY = e.clientY;
-        if (!primed) {
-          curX = tgtX;
-          curY = tgtY;
-          primed = true;
-          glow.style.opacity = '1';
-        }
-        kick();
-
-        var now = e.timeStamp || performance.now();
-        var dx = tgtX - lastRX, dy = tgtY - lastRY;
-        if ((dx * dx + dy * dy) > 1100 && (now - lastRT) > 110) {
-          ripple(tgtX, tgtY);
-          lastRX = tgtX;
-          lastRY = tgtY;
-          lastRT = now;
-        }
-      }, { passive: true });
-
-      document.addEventListener('mousedown', function(e) {
-        ripple(e.clientX, e.clientY);
-      }, { passive: true });
-      document.addEventListener('mouseleave', function() { glow.style.opacity = '0'; });
-      document.addEventListener('mouseenter', function() { glow.style.opacity = '1'; });
-    })();
-    */
-  </script>
+  <script src="assets/academic-glass.js?v=20261211-29"></script>
 </body>
 <!-- <footer>
 <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=99b2b5&w=200&t=tt&d=w1jsZcYWX6uhqj7qrDV6Yu5EWXmHKKNJ4FzY6TnXcWs&co=f8f9fa&ct=b32b42'></script>

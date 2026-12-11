@@ -3,6 +3,22 @@
 <head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   <title>Rongsheng Wang   |  王荣胜</title>
   <meta name="author" content="Rongsheng Wang">
+  <meta name="description" content="Rongsheng Wang is a Ph.D. student at The Chinese University of Hong Kong, Shenzhen, working on trustworthy medical AI and multimodal generation for healthcare.">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Rongsheng Wang | 王荣胜">
+  <meta property="og:description" content="Rongsheng Wang is a Ph.D. student at The Chinese University of Hong Kong, Shenzhen, working on trustworthy medical AI and multimodal generation for healthcare.">
+  <meta property="og:url" content="https://w-r-s.github.io/">
+  <meta property="og:image" content="https://w-r-s.github.io/images/my/wrs-hd.jpeg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1254">
+  <meta property="og:image:height" content="1254">
+  <meta property="og:image:alt" content="Portrait of Rongsheng Wang">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:creator" content="@RongshengWang">
+  <meta name="twitter:title" content="Rongsheng Wang | 王荣胜">
+  <meta name="twitter:description" content="Rongsheng Wang is a Ph.D. student at The Chinese University of Hong Kong, Shenzhen, working on trustworthy medical AI and multimodal generation for healthcare.">
+  <meta name="twitter:image" content="https://w-r-s.github.io/images/my/wrs-hd.jpeg">
+  <meta name="twitter:image:alt" content="Portrait of Rongsheng Wang">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="KwnDO6gcnt9agiOnp3rY5b_Ql2eVrSbh1ypz6wyczYQ" />
   <link rel="stylesheet" type="text/css" href="stylesheet.css?v=20261211-academic2">
@@ -16,7 +32,8 @@
       s.parentNode.insertBefore(hm, s);
     })();
   </script>
-  <link rel="stylesheet" href="assets/academic-glass.css?v=20261211-49">
+  <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/academic-glass.css?v=20261211-52">
   <script>
     try { document.documentElement.dataset.theme = localStorage.getItem('wrs-theme') || 'light'; } catch (_) {}
   </script>
@@ -238,13 +255,46 @@
   </dialog>
   <main id="academic-content">
 <section id="news" class="reading-section">
-  <h2>News</h2>
-  <ul class="updates"><li class="news-entry"><span class="news-date-badge">Sep. 2026</span><span>Two papers accepted by <span class="news-highlight">NeurIPS 2026</span>, congrats to all co-authors! See you in <span class="news-label"><img src="images/icon/news-au.svg" alt="Australia" width="18" height="14"> Sydney</span>!</span></li>
-<li class="news-entry"><span class="news-date-badge">Sep. 2026</span><span>Joined <span class="news-highlight"><span class="news-label"><img src="images/experience/baichuan-color.png" alt="" width="16" height="16"> Baichuan Inc.</span></span> as a research intern, focusing on post-training for next-generation models.</span></li>
-<li class="news-entry"><span class="news-date-badge">Jan. 2026</span><span>One paper accepted by <span class="news-highlight">ICLR 2026</span>, congrats to all co-authors! See you in <span class="news-label"><img src="images/icon/news-br.svg" alt="" width="18" height="14"> Brazil</span>!</span></li>
-<li class="news-entry"><span class="news-date-badge">May 2025</span><span>Two papers accepted by <span class="news-highlight">ACL 2025</span>, congrats to all co-authors!</span></li>
-<li class="news-entry"><span class="news-date-badge">Apr. 2025</span><span>Our team won the <span class="news-highlight">gold medal</span> in the <span class="news-label"><img src="images/icon/news-kaggle.svg" alt="Kaggle" width="16" height="16"> AIMO-2</span> competition, ranking 14th out of 2213!</span></li>
+  <div class="section-line">
+    <h2>News</h2>
+    <button type="button" id="all-news" aria-haspopup="dialog" aria-controls="news-archive">All news</button>
+  </div>
+  <ul class="updates"><li class="news-entry"><time class="news-date-badge" datetime="2026-09">Sep. 2026</time><span>Two papers accepted by <span class="news-highlight">NeurIPS 2026</span>, congrats to all co-authors! See you in <span class="news-label"><img src="images/icon/news-au.svg" alt="Australia" width="18" height="14"> Sydney</span>!</span></li>
+<li class="news-entry"><time class="news-date-badge" datetime="2026-09">Sep. 2026</time><span>Joined <span class="news-highlight"><span class="news-label"><img src="images/experience/baichuan-color.png" alt="" width="16" height="16"> Baichuan Inc.</span></span> as a research intern, focusing on post-training for next-generation models.</span></li>
+<li class="news-entry"><time class="news-date-badge" datetime="2026-01">Jan. 2026</time><span>One paper accepted by <span class="news-highlight">ICLR 2026</span>, congrats to all co-authors! See you in <span class="news-label"><img src="images/icon/news-br.svg" alt="" width="18" height="14"> Brazil</span>!</span></li>
+<li class="news-entry"><time class="news-date-badge" datetime="2025-05">May 2025</time><span>Two papers accepted by <span class="news-highlight">ACL 2025</span>, congrats to all co-authors!</span></li>
+<li class="news-entry"><time class="news-date-badge" datetime="2025-04">Apr. 2025</time><span>Our team won the <span class="news-highlight">gold medal</span> in the <span class="news-label"><img src="images/icon/news-kaggle.svg" alt="Kaggle" width="16" height="16"> AIMO-2</span> competition, ranking 14th out of 2213!</span></li>
 </ul>
+  <dialog id="news-archive" aria-labelledby="news-archive-title">
+    <div class="archive-panel">
+      <header>
+        <h2 id="news-archive-title">All news</h2>
+        <button type="button" aria-label="Close all news" autofocus>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <ul class="updates" tabindex="0" aria-label="News archive"></ul>
+    </div>
+  </dialog>
+  <script>
+    (() => {
+      const list = document.querySelector('#news > .updates');
+      const archive = document.getElementById('news-archive');
+      const fullList = archive.querySelector('.updates');
+      const month = item => item.querySelector('time')?.dateTime || '';
+      const entries = Array.from(list.children).sort((a, b) => month(b).localeCompare(month(a)));
+      list.replaceChildren(...entries);
+      document.getElementById('all-news').addEventListener('click', () => {
+        fullList.replaceChildren(...entries.map(item => item.cloneNode(true)));
+        archive.showModal();
+        fullList.scrollTop = 0;
+      });
+      archive.querySelector('button').addEventListener('click', () => archive.close());
+      archive.addEventListener('click', event => {
+        if (event.target === archive) archive.close();
+      });
+    })();
+  </script>
 </section>
 <section class="reading-section" id="research-heading">
   <div class="section-line"><h2>Publications</h2><a href="https://scholar.google.com/citations?user=SSaBaioAAAAJ&amp;hl=en"><svg width="16" height="16" style="vertical-align:-3px;margin-right:4px" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">

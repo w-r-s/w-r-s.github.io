@@ -1430,6 +1430,23 @@
     })();
   </script>
   <script>
+    (() => {
+      const motto = document.querySelector('.mountain-sub');
+      const quotes = [
+        motto.textContent,
+        "Code is the world's number one language.",
+        "The limits of understanding are the limits of generation.",
+        "Language is the world."
+      ];
+      const key = 'footer-quote-last-v1';
+      let previous;
+      try { previous = localStorage.getItem(key); } catch {}
+      const choices = quotes.filter(quote => quote !== previous);
+      motto.textContent = choices[Math.floor(Math.random() * choices.length)];
+      try { localStorage.setItem(key, motto.textContent); } catch {}
+    })();
+  </script>
+  <script>
     // Defer footer-only third-party requests so the bottom renders immediately.
     (function() {
       function loadFooterBadge() {

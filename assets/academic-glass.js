@@ -129,12 +129,6 @@
       };
     });
     projects.sort((a, b) => b.pinned - a.pinned || b.count - a.count);
-    // Exchange these two projects after ranking, keeping all other ranks intact.
-    const mini = projects.findIndex(({row}) => row.querySelector('a').pathname === '/Vision-CAIR/MiniGPT-4');
-    const tiny = projects.findIndex(({row}) => row.querySelector('a').pathname === '/FreedomIntelligence/TinyDeepSeek');
-    if (mini >= 0 && tiny > mini) {
-      [projects[mini], projects[tiny]] = [projects[tiny], projects[mini]];
-    }
     projects.forEach(({row}, i) => {
       if (row !== list.children[i]) list.insertBefore(row, list.children[i]);
     });

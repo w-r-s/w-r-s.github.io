@@ -190,10 +190,6 @@ repos = [
 
 project_repos = [
     {"name": "BodyVista", "repo": "FreedomIntelligence/BodyVista"},
-    {"name": "GameCraft-Bench", "repo": "FreedomIntelligence/gamecraft-bench"},
-    {"name": "MicroVerse", "repo": "FreedomIntelligence/MicroVerse"},
-    {"name": "MedGen", "repo": "FreedomIntelligence/MedGen"},
-    {"name": "Med-MAT", "repo": "FreedomIntelligence/Med-MAT"},
     {"name": "awesome-LLM-resources", "repo": "WangRongsheng/awesome-LLM-resources"},
     {"name": "CareGPT", "repo": "WangRongsheng/CareGPT"},
     {"name": "XrayGLM", "repo": "WangRongsheng/XrayGLM"},
@@ -201,7 +197,6 @@ project_repos = [
     {"name": "ChatGenTitle", "repo": "WangRongsheng/ChatGenTitle"},
     {"name": "Awesome-AI4Med", "repo": "FreedomIntelligence/Awesome-AI4Med"},
     {"name": "TinyDeepSeek", "repo": "FreedomIntelligence/TinyDeepSeek"},
-    {"name": "MiniGPT-4", "repo": "Vision-CAIR/MiniGPT-4"},
     {"name": "OpenClaw-Medical-Skills", "repo": "FreedomIntelligence/OpenClaw-Medical-Skills"},
 ]
 

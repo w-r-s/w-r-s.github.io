@@ -261,7 +261,9 @@
     <h2>News</h2>
     <button type="button" id="all-news" aria-haspopup="dialog" aria-controls="news-archive">All news</button>
   </div>
-  <ul class="updates"><li class="news-entry"><time class="news-date-badge" datetime="2026-09">Sep. 2026</time><span>Two papers accepted by <span class="news-highlight">NeurIPS 2026</span>, congrats to all co-authors! See you in <span class="news-label"><img src="images/icon/news-au.svg" alt="Australia" width="18" height="14"> Sydney</span>!</span></li>
+  <ul class="updates">
+<li class="news-entry"><time class="news-date-badge" datetime="2026-12">Dec. 2026</time><span>One paper accepted by <span class="news-highlight">ICLR 2027</span>, congrats to all co-authors!</span></li>
+<li class="news-entry"><time class="news-date-badge" datetime="2026-09">Sep. 2026</time><span>Two papers accepted by <span class="news-highlight">NeurIPS 2026</span>, congrats to all co-authors! See you in <span class="news-label"><img src="images/icon/news-au.svg" alt="Australia" width="18" height="14"> Sydney</span>!</span></li>
 <li class="news-entry"><time class="news-date-badge" datetime="2026-09">Sep. 2026</time><span>Joined <span class="news-highlight"><span class="news-label"><img src="images/experience/baichuan-color.png" alt="" width="16" height="16"> Baichuan Inc.</span></span> as a research intern, focusing on post-training for next-generation models.</span></li>
 <li class="news-entry"><time class="news-date-badge" datetime="2026-01">Jan. 2026</time><span>One paper accepted by <span class="news-highlight">ICLR 2026</span>, congrats to all co-authors! See you in <span class="news-label"><img src="images/icon/news-br.svg" alt="" width="18" height="14"> Brazil</span>!</span></li>
 <li class="news-entry"><time class="news-date-badge" datetime="2025-05">May 2025</time><span>Two papers accepted by <span class="news-highlight">ACL 2025</span>, congrats to all co-authors!</span></li>
@@ -373,6 +375,12 @@
             }
             .publications-table tr[data-tags] > td:last-child > p:empty {
               display: none;
+            }
+            @media (max-width: 600px) {
+              #paper-blenderlore .publication-authors-shell:not(.expanded) .publication-authors {
+                -webkit-line-clamp: 2;
+                line-clamp: 2;
+              }
             }
             .publications-table tr[data-tags] > td:first-child {
               border-left: 1px solid rgba(0, 0, 0, 0.14);
@@ -585,6 +593,40 @@
   <symbol id="resource-model" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10"/></symbol>
 </svg>
           <table id="publications" class="publications-table"><tbody>
+          <tr id="paper-blenderlore" class="publication-featured" data-tags="multimodal-gen">
+            <td class="paper-media">
+              <button type="button" class="zoom-figure" aria-label="Enlarge BlenderLore example">
+                <img src="images/paper/blenderlore.png" alt="BlenderLore converts a video tutorial on dynamic fur into illustrated steps and Blender Python code for an animated asset.">
+                <span aria-hidden="true">⤢</span>
+              </button>
+              <a class="paper-stars" href="https://github.com/FreedomIntelligence/BlenderLore" target="_blank" rel="noopener" aria-label="BlenderLore GitHub stars"><img alt="GitHub Stars" height="20" onerror="this.parentElement.remove()" src="https://img.shields.io/github/stars/FreedomIntelligence/BlenderLore?style=flat&amp;color=ffffff&amp;labelColor=f2f2f2&amp;label=Stars&amp;logo=github&amp;logoColor=181717"></a>
+            </td>
+            <td>
+              <a class="paper-title" href="https://openreview.net/forum?id=HlVU2N2sHx" target="_blank" rel="noopener"><papertitle>BlenderLore: Learning 3D Coding from Internet Tutorial Videos</papertitle></a> <span class="venue-badge accepted">ICLR 2027</span>
+              <br>
+              <span class="profile-author"><img src="images/authors/minghao-wu.jpg" width="15" height="15" alt="">Minghao Wu†</span>,
+              <span class="profile-author">Hejia Zhang†</span>,
+              <strong class="profile-author"><img src="images/my/wrs-hd.jpeg" width="15" height="15" alt="">Rongsheng Wang†</strong>,
+              <span class="profile-author">Zhengyang Tang</span>,
+              <span class="profile-author">Michael Guan</span>,
+              <span class="profile-author">Ke Ji</span>,
+              <span class="profile-author"><img src="images/authors/zhenyang-cai.webp" width="15" height="15" alt="">Zhenyang Cai</span>,
+              <span class="profile-author">Ziying Sheng</span>,
+              <span class="profile-author">Liwen Zhang</span>,
+              <span class="profile-author">Hongyuan Zha</span>,
+              <span class="profile-author"><img src="images/authors/benyou-wang.jpg" width="15" height="15" alt="">Benyou Wang</span>
+              <br>
+              <a href="https://blenderlore.github.io/" target="_blank" rel="noopener" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-homepage"/></svg>Homepage</a>
+              /
+              <a href="https://github.com/FreedomIntelligence/BlenderLore" target="_blank" rel="noopener" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-code"/></svg>Code</a>
+              /
+              <a href="https://openreview.net/forum?id=HlVU2N2sHx" target="_blank" rel="noopener" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
+              /
+              <a href="https://huggingface.co/datasets/FreedomIntelligence/BlenderLore" target="_blank" rel="noopener" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-dataset"/></svg>Dataset</a>
+              <p>BlenderLore turns video tutorials into illustrated guides and Blender Python code, helping coding agents combine techniques from different tutorials to create new 3D assets.</p>
+            </td>
+          </tr>
+
 <tr class="publication-featured" data-tags="multimodal-gen,medical">
 	            <td class="paper-media"><button type="button" class="zoom-figure" aria-label="Enlarge medigen figure"><img src="images/paper/medigen.png" alt="medigen figure"><span aria-hidden="true">⤢</span></button><span class="paper-stars pending-stars" data-repo="FreedomIntelligence/MedIGen" title="GitHub star count unavailable"><img alt="GitHub Stars unavailable" height="20" src="https://img.shields.io/badge/Stars-%E2%80%94-ffffff?style=flat&amp;labelColor=f2f2f2&amp;logo=github&amp;logoColor=181717"></span></td>
 	            <td style="padding:20px;width:70%;vertical-align:middle">
@@ -999,19 +1041,14 @@
 <p class="project-motto">🚀 Build in Open. Grow Together.</p>
 <ul id="project-list">
 <li data-pinned><a href="https://github.com/FreedomIntelligence/OpenClaw-Medical-Skills" target="_blank" rel="noopener"><span>OpenClaw-Medical-Skills</span><small><img src="images/projects/FreedomIntelligence.png" width="20" height="20" alt="" loading="lazy" decoding="async">FreedomIntelligence</small><span class="stars">☆ 3,137</span><span class="external" aria-hidden="true">↗</span></a></li>
-<li><a href="https://github.com/FreedomIntelligence/TinyDeepSeek" target="_blank" rel="noopener"><span>TinyDeepSeek</span><small><img src="images/projects/FreedomIntelligence.png" width="20" height="20" alt="" loading="lazy" decoding="async">FreedomIntelligence</small><span class="stars">☆ 34</span><span class="external" aria-hidden="true">↗</span></a></li>
+<li data-pinned><a href="https://github.com/FreedomIntelligence/TinyDeepSeek" target="_blank" rel="noopener"><span>TinyDeepSeek</span><small><img src="images/projects/FreedomIntelligence.png" width="20" height="20" alt="" loading="lazy" decoding="async">FreedomIntelligence</small><span class="stars">☆ 34</span><span class="external" aria-hidden="true">↗</span></a></li>
 <li><a href="https://github.com/kaixindelele/ChatPaper" target="_blank" rel="noopener"><span>ChatPaper</span><small><img src="images/projects/kaixindelele.jpg" width="20" height="20" alt="" loading="lazy" decoding="async">kaixindelele</small><span class="stars">☆ 20,053</span><span class="external" aria-hidden="true">↗</span></a></li>
 <li><a href="https://github.com/WangRongsheng/awesome-LLM-resources" target="_blank" rel="noopener"><span>awesome-LLM-resources</span><small><img src="images/projects/WangRongsheng.jpg" width="20" height="20" alt="" loading="lazy" decoding="async">WangRongsheng</small><span class="stars">☆ 9,201</span><span class="external" aria-hidden="true">↗</span></a></li>
 <li><a href="https://github.com/FreedomIntelligence/Awesome-AI4Med" target="_blank" rel="noopener"><span>Awesome-AI4Med</span><small><img src="images/projects/FreedomIntelligence.png" width="20" height="20" alt="" loading="lazy" decoding="async">FreedomIntelligence</small><span class="stars">☆ 2,923</span><span class="external" aria-hidden="true">↗</span></a></li>
 <li><a href="https://github.com/WangRongsheng/XrayGLM" target="_blank" rel="noopener"><span>XrayGLM</span><small><img src="images/projects/WangRongsheng.jpg" width="20" height="20" alt="" loading="lazy" decoding="async">WangRongsheng</small><span class="stars">☆ 1,084</span><span class="external" aria-hidden="true">↗</span></a></li>
 <li><a href="https://github.com/WangRongsheng/CareGPT" target="_blank" rel="noopener"><span>CareGPT</span><small><img src="images/projects/WangRongsheng.jpg" width="20" height="20" alt="" loading="lazy" decoding="async">WangRongsheng</small><span class="stars">☆ 995</span><span class="external" aria-hidden="true">↗</span></a></li>
 <li><a href="https://github.com/WangRongsheng/ChatGenTitle" target="_blank" rel="noopener"><span>ChatGenTitle</span><small><img src="images/projects/WangRongsheng.jpg" width="20" height="20" alt="" loading="lazy" decoding="async">WangRongsheng</small><span class="stars">☆ 829</span><span class="external" aria-hidden="true">↗</span></a></li>
-<li><a href="https://github.com/FreedomIntelligence/gamecraft-bench" target="_blank" rel="noopener"><span>GameCraft-Bench</span><small><img src="images/projects/FreedomIntelligence.png" width="20" height="20" alt="" loading="lazy" decoding="async">FreedomIntelligence</small><span class="stars">☆ 218</span><span class="external" aria-hidden="true">↗</span></a></li>
 <li><a href="https://github.com/FreedomIntelligence/BodyVista" target="_blank" rel="noopener"><span>BodyVista</span><small><img src="images/projects/FreedomIntelligence.png" width="20" height="20" alt="" loading="lazy" decoding="async">FreedomIntelligence</small><span class="stars">☆ 208</span><span class="external" aria-hidden="true">↗</span></a></li>
-<li><a href="https://github.com/FreedomIntelligence/Med-MAT" target="_blank" rel="noopener"><span>Med-MAT</span><small><img src="images/projects/FreedomIntelligence.png" width="20" height="20" alt="" loading="lazy" decoding="async">FreedomIntelligence</small><span class="stars">☆ 40</span><span class="external" aria-hidden="true">↗</span></a></li>
-<li><a href="https://github.com/FreedomIntelligence/MedGen" target="_blank" rel="noopener"><span>MedGen</span><small><img src="images/projects/FreedomIntelligence.png" width="20" height="20" alt="" loading="lazy" decoding="async">FreedomIntelligence</small><span class="stars">☆ 36</span><span class="external" aria-hidden="true">↗</span></a></li>
-<li><a href="https://github.com/Vision-CAIR/MiniGPT-4" target="_blank" rel="noopener"><span>MiniGPT-4</span><small><img src="images/projects/Vision-CAIR.png" width="20" height="20" alt="" loading="lazy" decoding="async">Vision-CAIR</small><span class="stars">☆ 25,536</span><span class="external" aria-hidden="true">↗</span></a></li>
-<li><a href="https://github.com/FreedomIntelligence/MicroVerse" target="_blank" rel="noopener"><span>MicroVerse</span><small><img src="images/projects/FreedomIntelligence.png" width="20" height="20" alt="" loading="lazy" decoding="async">FreedomIntelligence</small><span class="stars">☆ 12</span><span class="external" aria-hidden="true">↗</span></a></li>
 </ul>
 <button type="button" id="more-projects" aria-expanded="false" aria-controls="project-list" hidden>Show all projects</button>
 </section>
@@ -1494,7 +1531,7 @@
       scheduleIdle(deferClustrmaps);
     })();
   </script>
-  <script src="assets/academic-glass.js?v=20261211-29"></script>
+  <script src="assets/academic-glass.js?v=20261218-1"></script>
 </body>
 <!-- <footer>
 <script type='text/javascript' id='clustrmaps' src='//cdn.clustrmaps.com/map_v2.js?cl=99b2b5&w=200&t=tt&d=w1jsZcYWX6uhqj7qrDV6Yu5EWXmHKKNJ4FzY6TnXcWs&co=f8f9fa&ct=b32b42'></script>

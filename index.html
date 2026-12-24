@@ -75,7 +75,7 @@
                     <rect x="3" y="5" width="18" height="14" rx="2"></rect>
                     <path d="m3 7 9 6 9-6"></path>
                   </svg></a>
-<a aria-label="CV" data-hint="CV" href="assets/cv/Rongsheng_Resume.pdf" aria-haspopup="dialog" aria-controls="pdfModal">
+<a aria-label="CV" data-hint="CV" href="assets/cv/RongshengWang_Resume_261224.pdf" aria-haspopup="dialog" aria-controls="pdfModal">
                   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path>
                     <path d="M14 2v6h6"></path>
@@ -1308,7 +1308,7 @@
     <div class="pdf-container">
       <div class="pdf-topbar">
         <span id="pdfModalTitle"></span>
-        <a id="cvDownload" href="assets/cv/Rongsheng_Resume.pdf" download hidden>Download PDF</a>
+        <a id="cvDownload" href="assets/cv/RongshengWang_Resume_261224.pdf" download hidden>Download PDF</a>
         <button class="pdf-close-btn" id="pdfModalClose" aria-label="Close preview" title="Close">&times;</button>
       </div>
       <div id="cvPages" hidden tabindex="0" aria-label="CV pages"></div>
@@ -1339,10 +1339,11 @@
         if (isCV) {
           title.textContent = 'Rongsheng Wang · CV';
           if (!pages.childElementCount) {
-            for (var i = 1; i <= 2; i++) {
+            var pageCount = 3;
+            for (var i = 1; i <= pageCount; i++) {
               var page = new Image();
-              page.alt = 'Rongsheng Wang CV, page ' + i + ' of 2';
-              page.src = 'assets/cv/resume-page-' + i + '.png';
+              page.alt = 'Rongsheng Wang CV, page ' + i + ' of ' + pageCount;
+              page.src = url.slice(0, -4) + '-' + i + '.png';
               pages.appendChild(page);
             }
           }

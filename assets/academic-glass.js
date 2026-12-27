@@ -27,6 +27,10 @@
     const dark = root.dataset.theme === 'dark';
     toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
     toggle.setAttribute('aria-pressed', String(dark));
+    // Match the site theme even when it differs from the system preference.
+    document.querySelectorAll('.gitranks-badges source').forEach(source => {
+      source.media = dark ? 'all' : 'not all';
+    });
   }
   themeLabel();
   toggle.addEventListener('click', () => {

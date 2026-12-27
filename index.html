@@ -1287,9 +1287,6 @@
     #pdfModal .pdf-topbar {background:var(--surface);color:var(--ink);gap:12px}
     #pdfModal .pdf-topbar span {flex:1}
     #pdfModal .pdf-topbar a {font-size:13px;color:var(--link);white-space:nowrap}
-    #cvPages {height:calc(100% - 41px);overflow:auto;overscroll-behavior:contain;background:#ddd}
-    #cvPages img {display:block;width:100%;height:auto;background:white}
-    #cvPages img + img {margin-top:8px}
     #pdfModal iframe {
       width:100%;
       height:calc(100% - 40px);
@@ -1311,7 +1308,6 @@
         <a id="cvDownload" href="assets/cv/RongshengWang_Resume_261224.pdf" download hidden>Download PDF</a>
         <button class="pdf-close-btn" id="pdfModalClose" aria-label="Close preview" title="Close">&times;</button>
       </div>
-      <div id="cvPages" hidden tabindex="0" aria-label="CV pages"></div>
       <iframe id="pdfModalFrame" title="PDF preview"></iframe>
     </div>
   </div>
@@ -1324,33 +1320,15 @@
       var title = document.getElementById('pdfModalTitle');
       var closeBtn = document.getElementById('pdfModalClose');
 
-      var pages = document.getElementById('cvPages');
       var download = document.getElementById('cvDownload');
       var closeTimer, opener;
       function openPdf(url, link) {
         clearTimeout(closeTimer);
         opener = link;
-        // Show filename in topbar
-        var name = decodeURIComponent(url.split('/').pop());
-        title.textContent = name;
         var isCV = link.href === download.href;
-        pages.hidden = download.hidden = !isCV;
-        frame.hidden = isCV;
-        if (isCV) {
-          title.textContent = 'Rongsheng Wang · CV';
-          if (!pages.childElementCount) {
-            var pageCount = 3;
-            for (var i = 1; i <= pageCount; i++) {
-              var page = new Image();
-              page.alt = 'Rongsheng Wang CV, page ' + i + ' of ' + pageCount;
-              page.src = url.slice(0, -4) + '-' + i + '.png';
-              pages.appendChild(page);
-            }
-          }
-          pages.scrollTop = 0;
-        } else {
-          frame.src = url;
-        }
+        title.textContent = isCV ? 'Rongsheng Wang · CV' : decodeURIComponent(url.split('/').pop());
+        download.hidden = !isCV;
+        frame.src = url;
         modal.style.display = 'flex';
         // Trigger reflow then animate in
         modal.offsetHeight;

@@ -33,7 +33,7 @@
     })();
   </script>
   <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/academic-glass.css?v=20261213-5">
+  <link rel="stylesheet" href="assets/academic-glass.css?v=20261227-3">
   <script>
     try { document.documentElement.dataset.theme = localStorage.getItem('wrs-theme') || 'light'; } catch (_) {}
   </script>
@@ -262,11 +262,45 @@
     <button type="button" id="all-news" aria-haspopup="dialog" aria-controls="news-archive">All news</button>
   </div>
   <ul class="updates">
-<li class="news-entry"><time class="news-date-badge" datetime="2026-12">Dec. 2026</time><span>One paper accepted by <span class="news-highlight">ICLR 2027</span>, congrats to all co-authors!</span></li>
-<li class="news-entry"><time class="news-date-badge" datetime="2026-09">Sep. 2026</time><span>Two papers accepted by <span class="news-highlight">NeurIPS 2026</span>, congrats to all co-authors! See you in <span class="news-label"><img src="images/icon/news-au.svg" alt="Australia" width="18" height="14"> Sydney</span>!</span></li>
+    <li class="news-entry">
+      <time class="news-date-badge" datetime="2026-12">Dec. 2026</time>
+      <div>
+        <button type="button" class="news-paper-count" aria-expanded="false" aria-controls="news-papers-iclr-2027">One paper</button> accepted by <span class="news-highlight">ICLR 2027</span>, congrats to all co-authors!
+        <ul class="news-papers" id="news-papers-iclr-2027" hidden>
+          <li><a href="https://openreview.net/forum?id=HlVU2N2sHx" target="_blank" rel="noopener noreferrer">BlenderLore: Learning 3D Coding from Internet Tutorial Videos</a></li>
+        </ul>
+      </div>
+    </li>
+    <li class="news-entry">
+      <time class="news-date-badge" datetime="2026-09">Sep. 2026</time>
+      <div>
+        <button type="button" class="news-paper-count" aria-expanded="false" aria-controls="news-papers-neurips-2026">Two papers</button> accepted by <span class="news-highlight">NeurIPS 2026</span>, congrats to all co-authors! See you in <span class="news-label"><img src="images/icon/news-au.svg" alt="Australia" width="18" height="14"> Sydney</span>!
+        <ul class="news-papers" id="news-papers-neurips-2026" hidden>
+          <li><a href="https://openreview.net/forum?id=RyrXhwjZ2I" target="_blank" rel="noopener noreferrer">MedIGen: Towards Reliable Medical Illustration Generation via Interleaved Introspective Reasoning</a></li>
+          <li><a href="https://openreview.net/forum?id=0BXKsjKlFJ" target="_blank" rel="noopener noreferrer">Incentivizing Medical Vision Capabilities from Large-Scale Multimodal Pre-training</a></li>
+        </ul>
+      </div>
+    </li>
 <li class="news-entry"><time class="news-date-badge" datetime="2026-09">Sep. 2026</time><span>Joined <span class="news-highlight"><span class="news-label"><img src="images/experience/baichuan-color.png" alt="" width="16" height="16"> Baichuan Inc.</span></span> as a research intern, focusing on post-training for next-generation models.</span></li>
-<li class="news-entry"><time class="news-date-badge" datetime="2026-01">Jan. 2026</time><span>One paper accepted by <span class="news-highlight">ICLR 2026</span>, congrats to all co-authors! See you in <span class="news-label"><img src="images/icon/news-br.svg" alt="" width="18" height="14"> Brazil</span>!</span></li>
-<li class="news-entry"><time class="news-date-badge" datetime="2025-05">May 2025</time><span>Two papers accepted by <span class="news-highlight">ACL 2025</span>, congrats to all co-authors!</span></li>
+    <li class="news-entry">
+      <time class="news-date-badge" datetime="2026-01">Jan. 2026</time>
+      <div>
+        <button type="button" class="news-paper-count" aria-expanded="false" aria-controls="news-papers-iclr-2026">One paper</button> accepted by <span class="news-highlight">ICLR 2026</span>, congrats to all co-authors! See you in <span class="news-label"><img src="images/icon/news-br.svg" alt="" width="18" height="14"> Brazil</span>!
+        <ul class="news-papers" id="news-papers-iclr-2026" hidden>
+          <li><a href="https://arxiv.org/abs/2603.00585" target="_blank" rel="noopener noreferrer">MicroVerse: A Preliminary Exploration Toward a Micro-World Simulation</a></li>
+        </ul>
+      </div>
+    </li>
+    <li class="news-entry">
+      <time class="news-date-badge" datetime="2025-05">May 2025</time>
+      <div>
+        <button type="button" class="news-paper-count" aria-expanded="false" aria-controls="news-papers-acl-2025">Two papers</button> accepted by <span class="news-highlight">ACL 2025</span>, congrats to all co-authors!
+        <ul class="news-papers" id="news-papers-acl-2025" hidden>
+          <li><a href="https://aclanthology.org/2025.acl-long.639/" target="_blank" rel="noopener noreferrer">Exploring Compositional Generalization of Multimodal LLMs for Medical Imaging</a></li>
+          <li><a href="https://arxiv.org/abs/2412.18925" target="_blank" rel="noopener noreferrer">HuatuoGPT-o1, Towards Medical Complex Reasoning with LLMs</a></li>
+        </ul>
+      </div>
+    </li>
 <li class="news-entry"><time class="news-date-badge" datetime="2025-04">Apr. 2025</time><span>Our team won the <span class="news-highlight">gold medal</span> in the <span class="news-label"><img src="images/icon/news-kaggle.svg" alt="Kaggle" width="16" height="16"> AIMO-2</span> competition, ranking 14th out of 2213!</span></li>
 </ul>
   <dialog id="news-archive" aria-labelledby="news-archive-title">
@@ -288,8 +322,23 @@
       const month = item => item.querySelector('time')?.dateTime || '';
       const entries = Array.from(list.children).sort((a, b) => month(b).localeCompare(month(a)));
       list.replaceChildren(...entries);
+      list.querySelectorAll('.news-paper-count').forEach(button => {
+        const papers = document.getElementById(button.getAttribute('aria-controls'));
+        button.addEventListener('click', () => {
+          papers.hidden = !papers.hidden;
+          button.setAttribute('aria-expanded', String(!papers.hidden));
+        });
+      });
       document.getElementById('all-news').addEventListener('click', () => {
-        fullList.replaceChildren(...entries.map(item => item.cloneNode(true)));
+        fullList.replaceChildren(...entries.map(item => {
+          const copy = item.cloneNode(true);
+          // Keep the archive as plain news, even when a paper list is open.
+          const count = copy.querySelector('.news-paper-count');
+          if (count) count.replaceWith(count.textContent);
+          copy.querySelector('.news-papers')?.remove();
+          copy.classList.toggle('shown-on-home', getComputedStyle(item).display !== 'none');
+          return copy;
+        }));
         archive.showModal();
         fullList.scrollTop = 0;
       });

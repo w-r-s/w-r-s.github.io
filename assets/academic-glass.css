@@ -708,6 +708,36 @@ html:has(#intro-story[open]) {overflow:hidden}
 
 /* News preview and full archive */
 #news > .updates > .news-entry:nth-child(n+6) {display: none}
+#news > .updates {
+  --paper-accent: #0c746c;
+  --paper-underline: color-mix(in srgb, var(--paper-accent) 45%, transparent);
+}
+html[data-theme="dark"] #news > .updates {--paper-accent: #81d8cb}
+#news .news-paper-count {
+  padding: 0; border: 0; border-bottom: 1px solid var(--paper-underline);
+  background: none; color: var(--ink); font: inherit; font-weight: 500;
+  white-space: nowrap; cursor: pointer;
+}
+#news .news-paper-count::after {
+  content: ""; display: inline-block; width: .32em; height: .32em;
+  margin: 0 .22em .19em .42em; border: solid currentColor; border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg); opacity: .72;
+}
+#news .news-paper-count:is(:hover, :focus-visible, [aria-expanded="true"]) {
+  color: var(--paper-accent); border-color: currentColor;
+}
+#news .news-paper-count[aria-expanded="true"]::after {transform: rotate(225deg); opacity: 1}
+#news .news-papers {
+  list-style: none; margin: 7px 0 3px; padding: 0 0 0 14px;
+  border-left: 2px solid var(--line); overflow-wrap: anywhere;
+}
+#news .news-papers li + li {margin-top: 4px}
+#academic-content #news .news-papers a[href] {
+  font-size: 14px; color: var(--ink); text-decoration-color: var(--paper-underline);
+}
+#academic-content #news .news-papers a[href]:is(:hover, :focus-visible) {
+  color: var(--paper-accent); text-decoration-color: currentColor;
+}
 #all-news {
   border: 0; padding: 0; background: none; color: var(--link); cursor: pointer;
   font: inherit; font-size: 13px; font-weight: 600;
@@ -736,6 +766,11 @@ html:has(#news-archive[open]) {overflow: hidden}
 #academic-content #news-archive .updates {margin: 0; padding: 6px 26px 12px; overflow-y: auto; overscroll-behavior: contain; outline-offset: -3px}
 #academic-content #news-archive .news-entry {padding: 14px 0; overflow-wrap: anywhere}
 #academic-content #news-archive .news-entry:last-child {border: 0}
+#academic-content #news-archive .shown-on-home {
+  color: color-mix(in srgb, var(--secondary) 60%, var(--surface));
+}
+#news-archive .shown-on-home :is(.news-date-badge, .news-highlight) {color: inherit}
+#news-archive .shown-on-home .news-label img {filter: grayscale(1); opacity: .6}
 @media (max-width: 560px) {
   #news-archive header {padding: 10px 12px 10px 18px}
   #academic-content #news-archive .updates {padding: 2px 18px 8px}

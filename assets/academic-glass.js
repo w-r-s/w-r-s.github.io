@@ -5,7 +5,7 @@
   const indicator = document.querySelector('.glass-nav-indicator');
   const progress = document.querySelector('.reading-progress');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  for (const surface of document.querySelectorAll('.glass-nav,.theme-toggle,#tagFilter,.mountain-actions .mountain-cta,#backToTop')) {
+  for (const surface of document.querySelectorAll('.glass-nav,.theme-toggle,#tagFilter,#email-card,.mountain-actions .mountain-cta,#backToTop')) {
     surface.addEventListener('pointermove', event => {
       if (event.pointerType !== 'mouse' || reduced.matches) return;
       const rect = surface.getBoundingClientRect();

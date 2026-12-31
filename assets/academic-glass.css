@@ -154,14 +154,53 @@ body {--edge:32px;padding:clamp(94px,11vh,112px) var(--edge) 0}
 body #academic-content,.profile {width:100%;max-width:800px!important;margin:auto}
 .profile {display:grid;grid-template-columns:31% minmax(0,1fr);gap:7%;align-items:start;scroll-margin-top:160px;margin-bottom:42px}
 .profile aside {min-width:0;animation:hero-arrive .7s var(--ease) both}
-.portrait-frame {position:relative;isolation:isolate}
+.portrait-frame {position:relative;isolation:isolate;z-index:1}
 .portrait-frame>img {display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:21px}
-.portrait-dock {position:absolute;inset:auto 5% 5%;display:flex;align-items:center;justify-content:space-evenly;padding:5px;border-radius:40px;color:white;}
-body .portrait-dock a {position:relative;color:white;display:grid;place-items:center;flex:1;min-width:0;aspect-ratio:1;border-radius:50%;transition:background .2s,transform .25s var(--ease)}
-.portrait-dock svg {width:18px;height:18px;filter:drop-shadow(0 1px 2px #0003)}
-.portrait-dock a:is(:hover,:focus-visible) {background:#ffffff42;transform:translateY(-2px)}
-.portrait-dock a::after {content:attr(data-hint);position:absolute;bottom:calc(100% + 13px);left:50%;transform:translate(-50%,4px);padding:5px 11px;background:#161616e6;color:white;border-radius:8px;white-space:nowrap;font:12px/1.6 var(--site-font);opacity:0;pointer-events:none;transition:.2s}
-.portrait-dock a:is(:hover,:focus-visible)::after {opacity:1;transform:translate(-50%,0)}
+.portrait-dock {position:absolute;inset:auto 5% 5%;display:flex;align-items:center;justify-content:space-evenly;padding:5px;border-radius:40px;color:white;z-index:0;border:1px solid transparent}
+/* Frost the dock separately so the email card can sample the page behind it. */
+.portrait-dock::before {content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;pointer-events:none}
+body .portrait-dock > :is(a,button) {position:relative;color:inherit;display:grid;place-items:center;flex:1;min-width:0;aspect-ratio:1;border-radius:50%;transition:background .2s,transform .25s var(--ease)}
+.portrait-dock > :is(a,button) svg {width:18px;height:18px;filter:drop-shadow(0 1px 2px #0003)}
+.portrait-dock > :is(a,button):is(:hover,:focus-visible) {background:#ffffff42;transform:translateY(-2px)}
+.portrait-dock > [data-hint]::after {content:attr(data-hint);position:absolute;bottom:calc(100% + 13px);left:50%;transform:translate(-50%,4px);padding:5px 11px;background:#161616e6;color:white;border-radius:8px;white-space:nowrap;font:12px/1.6 var(--site-font);opacity:0;pointer-events:none;transition:.2s}
+.portrait-dock > [data-hint]:is(:hover,:focus-visible):not([aria-expanded="true"])::after {opacity:1;transform:translate(-50%,0)}
+
+/* Keep the email card anchored to the dock as the portrait changes size. */
+.portrait-dock > button {border:0;padding:0;background:none}
+#email-toggle[aria-expanded="true"] {color:#173e60;background:#eff7ffbf;box-shadow:inset 0 1px 1px #fffa,0 2px 6px #1524371f;transform:none}
+#email-toggle[aria-expanded="true"] svg {filter:none}
+#email-card {
+  position:absolute;top:calc(100% + 20px);left:50%;translate:-50% 0;
+  width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;
+  align-items:center;gap:14px;padding:12px 12px 12px 19px;
+  --frost-blur:16px;--frost-tint:rgba(203,222,239,.30);
+  border-radius:22px;color:var(--ink);text-align:left;
+  box-shadow:inset 0 1px 1px #ffffffd9,inset 0 -1px 2px #28456616,0 0 0 1px #172e4617,0 7px 19px #15243712;
+  transform-origin:50% 0;animation:email-open .23s var(--ease);
+}
+@keyframes email-open {from {opacity:0;transform:translateY(-6px) scale(.97)}}
+[data-theme="dark"] #email-card {
+  --frost-tint:rgba(47,60,73,.46);border-color:#ffffff30;
+  box-shadow:inset 0 1px 1px #ffffff20,inset 0 -1px 1px #ffffff0c,0 7px 19px #0003;
+}
+#email-card:not([hidden]) {display:flex}
+#email-label {display:block;font:450 12px/1.4 var(--site-font);color:color-mix(in srgb,var(--link) 32%,var(--secondary));margin-bottom:3px}
+#email-address {display:block;font:500 15px/1.35 var(--site-font);letter-spacing:-.01em;overflow-wrap:anywhere;cursor:text;user-select:all}
+#email-copy {
+  display:grid;place-items:center;flex:none;width:42px;height:42px;padding:0;border:0;border-radius:50%;
+  color:var(--link);transition:color .18s,transform .2s var(--ease);
+}
+#email-copy svg {width:18px;height:18px}
+#email-copy:is(:hover,:focus-visible) {color:var(--link-hover);transform:translateY(-2px)}
+#email-copy:active {transform:scale(.95)}
+.copy-check,.is-copied svg g {display:none}
+.is-copied .copy-check {display:inline;stroke-width:2.4}
+.portrait-frame:has(#email-card:not([hidden])) + .profile-meta > :is(a,.metrics) {visibility:hidden}
+@media (min-width:701px) and (max-width:900px) {
+  #email-card {left:-22px;translate:none;max-width:calc(100% + 56px);gap:8px;padding:12px 8px 12px 10px}
+  #email-address {font-size:clamp(12px,1.7vw,14px);letter-spacing:-.02em}
+  #email-copy {width:40px;height:40px}
+}
 .profile-meta {text-align:center;margin-top:14px}
 body .profile-meta a {font-size:13px;color:var(--secondary);overflow-wrap:anywhere}
 .metrics {display:flex;justify-content:center;gap:10px;margin-top:10px;flex-wrap:wrap}
@@ -191,7 +230,7 @@ body .glass-monogram {background:none;border:none;box-shadow:none;color:var(--in
 }
 .glass-header {max-width:860px;top:16px}
 /* Shared frosted surface. Increase tint over white paper and bright snow. */
-.portrait-dock, .glass-nav, .theme-toggle, body .mountain-cta, #tagFilter {
+.portrait-dock::before, .glass-nav, .theme-toggle, body .mountain-cta, #tagFilter, :where(#email-card) {
   background:linear-gradient(125deg,#ffffff3b,#ffffff0d 55%,#ffffff26),var(--frost-tint,#1118203d);
   border:1px solid #ffffff70;
   box-shadow:inset 0 1px 1px #ffffff61,inset 0 -1px 2px #ffffff40,0 5px 14px #0002;
@@ -199,8 +238,8 @@ body .glass-monogram {background:none;border:none;box-shadow:none;color:var(--in
   -webkit-backdrop-filter:blur(var(--frost-blur,13px)) saturate(155%);
 }
 /* Transparent controls with a narrow rim and a pointer-driven reflection. */
-.glass-nav,.theme-toggle,#tagFilter {
-  position:relative;
+.glass-nav,.theme-toggle,#tagFilter {position:relative}
+.glass-nav,.theme-toggle,#tagFilter,:where(#email-card) {
   --frost-blur:6px;
   --frost-tint:rgba(255,255,255,.22);
   background-image:linear-gradient(155deg,#ffffff20,transparent 55%,#6888a509);
@@ -208,7 +247,7 @@ body .glass-monogram {background:none;border:none;box-shadow:none;color:var(--in
   box-shadow:inset 0 -1px 2px #28456612,0 0 0 1px #172e461a,0 3px 9px #1524370e;
 }
 body .glass-nav a {color:#202c38}
-.glass-nav-indicator, #tagFilter .tag-btn.active {
+.glass-nav-indicator, #tagFilter .tag-btn.active, #email-copy {
   background:linear-gradient(145deg,#e2eaf199,#b6cbdd45);
   box-shadow:inset 0 1px 1px white,inset 0 -1px 1px #405c7214,0 1px 3px #14243514;
 }
@@ -217,10 +256,10 @@ body .glass-nav a {color:#202c38}
   border-color:#ffffff30;
   box-shadow:inset 0 1px 1px #ffffff24,inset 0 -1px 1px #ffffff14,0 3px 8px #0002;
 }
-[data-theme="dark"] .glass-nav-indicator, [data-theme="dark"] #tagFilter .tag-btn.active {background:#ffffff24;box-shadow:inset 0 1px 1px #ffffff47,0 2px 4px #0002}
+[data-theme="dark"] .glass-nav-indicator, [data-theme="dark"] #tagFilter .tag-btn.active, [data-theme="dark"] #email-copy {background:#ffffff24;box-shadow:inset 0 1px 1px #ffffff47,0 2px 4px #0002}
 [data-theme="dark"] .glass-nav a {color:#ebeff4}
 body .glass-nav a[aria-current] {font-weight:600}
-:is(.glass-nav,.theme-toggle,#tagFilter,.mountain-actions .mountain-cta,#backToTop)::after {
+:is(.glass-nav,.theme-toggle,#tagFilter,#email-card,.mountain-actions .mountain-cta,#backToTop)::after {
   content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;
   pointer-events:none;opacity:0;transition:opacity .2s;
   background:radial-gradient(85px circle at var(--shine-x,50%) var(--shine-y,50%),#fff 5%,#8fb5d4ab 42%,transparent 100%);
@@ -229,7 +268,7 @@ body .glass-nav a[aria-current] {font-weight:600}
   mask-composite:exclude;
 }
 @media(hover:hover) and (prefers-reduced-motion:no-preference) {
-  :is(.glass-nav,.theme-toggle,#tagFilter,.mountain-actions .mountain-cta,#backToTop):hover::after {opacity:1}
+  :is(.glass-nav,.theme-toggle,#tagFilter,#email-card,.mountain-actions .mountain-cta,#backToTop):hover::after {opacity:1}
 }
 body .mountain-actions .mountain-cta {
   position:relative;
@@ -253,7 +292,8 @@ body .mountain-actions .mountain-cta:is(:hover,:focus,:active) {
 body .mountain-actions .mountain-cta:active {transform:scale(.98)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
   body .glass-nav,body .theme-toggle {background:var(--surface)}
-  body .mountain-cta,body .portrait-dock {background:#243246df}
+  body .mountain-cta,body .portrait-dock::before {background:#243246df}
+  #email-card {background:color-mix(in srgb,var(--page) 88%,var(--link) 6%)}
 }
 .glass-nav {padding:4px}
 .glass-nav-indicator {height:36px;top:4px}
@@ -689,9 +729,12 @@ html:has(#intro-story[open]) {overflow:hidden}
   .profile aside {width: 100%; margin: 0 auto}
   .portrait-frame > img {width: clamp(176px, 49vw, 208px); margin: auto; border-radius: 18px}
   .portrait-dock {position: relative; inset: auto; margin: 10px auto 0; padding: 2px 5px; max-width: 264px; color: var(--ink); --frost-tint: var(--glass)}
-  body .portrait-dock a {color: var(--ink); min-height: 40px; aspect-ratio: auto}
-  .portrait-dock svg {filter: none; width: 18px; height: 18px}
-  .portrait-dock a::after {color: white}
+  body .portrait-dock > :is(a,button) {min-height: 40px; aspect-ratio: auto}
+  .portrait-dock > :is(a,button) svg {filter: none}
+  #email-toggle[aria-expanded="true"] {color:var(--link);background:color-mix(in srgb,var(--link) 10%,transparent);box-shadow:inset 0 1px 1px #ffffff40}
+  #email-card {top:calc(100% + 10px);padding:10px 12px;gap:10px}
+  #email-address {font-size:clamp(13px,3.9vw,15px)}
+  .portrait-frame:has(#email-card:not([hidden])) + .profile-meta .intro-launch {translate:0 14px}
   .profile-meta {margin-top: 6px}
   .metrics {margin-top: 6px}
   .intro-launch {margin-top: 2px}
